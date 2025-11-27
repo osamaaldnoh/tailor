@@ -1,0 +1,16 @@
+const Map<String, String> ar = {
+  "appName": "تطبيقي",
+  "login": "تسجيل الدخول",
+  "register": "تسجيل حساب",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "confirmPassword": "تأكيد كلمة المرور",
+  "submit": "إرسال",
+  "cancel": "إلغاء",
+  "error": "خطأ",
+  "success": "نجاح",
+  "loading": "جاري التحميل...",
+  "noInternet": "لا يوجد اتصال بالإنترنت",
+  "tryAgain": "حاول مرة أخرى",
+  "somethingWentWrong": "حدث خطأ ما",
+};

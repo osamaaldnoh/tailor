@@ -1,0 +1,16 @@
+const Map<String, String> en = {
+  "appName": "MyApp",
+  "login": "Login",
+  "register": "Register",
+  "email": "Email",
+  "password": "Password",
+  "confirmPassword": "Confirm Password",
+  "submit": "Submit",
+  "cancel": "Cancel",
+  "error": "Error",
+  "success": "Success",
+  "loading": "Loading...",
+  "noInternet": "No Internet Connection",
+  "tryAgain": "Try Again",
+  "somethingWentWrong": "Something went wrong",
+};

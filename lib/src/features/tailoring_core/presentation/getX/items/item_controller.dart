@@ -1,0 +1,126 @@
+// ItemController
+import 'package:get/get.dart';
+import 'package:tailoring/src/core/enums/status.dart';
+import 'package:tailoring/src/core/usecases/no_params.dart';
+import 'package:tailoring/src/core/widgets/dialogs/app_massege.dart';
+import 'package:tailoring/src/features/tailoring_core/domain/entities/item_entity.dart';
+import 'package:tailoring/src/features/tailoring_core/domain/entities/item_with_units_entity.dart';
+import 'package:tailoring/src/features/tailoring_core/domain/usecases/item_usecases.dart';
+
+class ItemController extends GetxController {
+  final FetchAllItemsUseCase _fetchItemsUseCase;
+  final AddItemUseCase _addItemUseCase;
+  final UpdateItemUseCase _updateItemUseCase;
+  final DeleteItemUseCase _deleteItemUseCase;
+
+  ItemController({
+    required FetchAllItemsUseCase fetchItemsUseCase,
+    required AddItemUseCase addItemUseCase,
+    required UpdateItemUseCase updateItemUseCase,
+    required DeleteItemUseCase deleteItemUseCase,
+  }) : _fetchItemsUseCase = fetchItemsUseCase,
+       _addItemUseCase = addItemUseCase,
+       _updateItemUseCase = updateItemUseCase,
+       _deleteItemUseCase = deleteItemUseCase;
+
+  List<ItemEntity> items = [];
+  bool isLoading = false;
+
+  @override
+  void onReady() {
+    fetchItems();
+    super.onReady();
+  }
+
+  Future<void> fetchItems() async {
+    isLoading = true;
+    update();
+
+    final response = await _fetchItemsUseCase(NoParams());
+
+    response.fold(
+      (failure) {
+        MessageServiceProvider.snackBar(
+          message: "فشل في تحميل الأصناف",
+          toastType: ToastType.error,
+        );
+      },
+      (data) {
+        items = data;
+      },
+    );
+
+    isLoading = false;
+    update();
+  }
+
+  Future<bool> addOrUpdateItem({
+    required bool isEditing,
+    required ItemWithUnits itemWithUnits,
+  }) async {
+    final isExist = items.any((existingItem) {
+      final sameName =
+          existingItem.name.trim().toLowerCase() ==
+          itemWithUnits.item.name.trim().toLowerCase();
+      final isSameItem = isEditing && existingItem.id == itemWithUnits.item.id;
+      return sameName && !isSameItem;
+    });
+
+    if (isExist) {
+      MessageServiceProvider.snackBar(
+        message: "الصنف موجود مسبقاً",
+        toastType: ToastType.error,
+      );
+      return false;
+    }
+
+    final response =
+        isEditing
+            ? await _updateItemUseCase.call(itemWithUnits.item)
+            : await _addItemUseCase.call(itemWithUnits);
+
+    return response.fold(
+      (failure) {
+        MessageServiceProvider.toast(
+          toastType: ToastType.error,
+          message: failure.message,
+        );
+        return false;
+      },
+      (_) {
+        fetchItems();
+        return true;
+      },
+    );
+  }
+
+  Future<void> deleteItem(int id) async {
+    final response = await _deleteItemUseCase.call(id);
+
+    response.fold(
+      (failure) {
+        MessageServiceProvider.toast(
+          toastType: ToastType.error,
+          message: "فشل في حذف الصنف",
+        );
+      },
+      (_) {
+        fetchItems();
+      },
+    );
+  }
+
+  ItemEntity findById(int id) {
+    return items.firstWhere(
+      (item) => item.id == id,
+      orElse: () => ItemEntity.empty(),
+    );
+  }
+
+  ItemEntity findByName(String name) {
+    return items.firstWhere(
+      (item) => item.name == name,
+      orElse: () => ItemEntity.empty(),
+    );
+  }
+}
