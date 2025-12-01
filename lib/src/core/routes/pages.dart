@@ -6,6 +6,7 @@ import 'package:tailoring/src/features/main/presentation/getX/bottomnav_binding.
 import 'package:tailoring/src/features/main/presentation/pages/bottom_nav_bar_page.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/clothing_types/clothing_types_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/item_group/item_group_binding.dart';
+import 'package:tailoring/src/features/tailoring_core/presentation/getX/item_unit/item_unit_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/items/item_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/models/models_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/models_categories/models_categories_binding.dart';
@@ -71,7 +72,12 @@ class AppPages {
     GetPage(
       name: AppRoutes.itemsPage,
       page: () => ItemsPage(),
-      bindings: [ItemGroupBinding(), ItemBinding()],
+      bindings: [
+        ItemGroupBinding(),
+        UnitGuidesBinding(),
+        ItemUnitBinding(),
+        ItemBinding(),
+      ],
     ),
   ];
 }

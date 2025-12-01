@@ -45,7 +45,7 @@ class ItemGroupController extends GetxController {
         );
       },
       (data) {
-        itemGroups = data;
+        itemGroups.assignAll(data);
       },
     );
 

@@ -230,14 +230,45 @@ class _BuildForm extends StatelessWidget {
     );
   }
 
+  bool _validateForm(String groupNameValue) {
+    if (groupNameValue.trim().isEmpty) {
+      MessageServiceProvider.snackBar(
+        toastType: ToastType.error,
+        message: 'يرجى إدخال اسم المجموعة',
+      );
+      return false;
+    }
+
+    return true;
+  }
+
   Future<void> _saveItemGroup(
-    String name,
-    String desc,
+    String groupName,
+    String description,
     String type,
     int parentId,
+
     bool isActive,
   ) async {
-    // ... كود الحفظ
+    if (!_validateForm(groupName)) return;
+
+    final itemGroupEntity = ItemGroupEntity(
+      id: isEditing ? itemGroup!.id : null,
+      name: groupName.trim(),
+      note: description.trim(),
+      status: isActive,
+      createdAt: isEditing ? itemGroup!.createdAt : DateTime.now().toString(),
+      updatedAt: isEditing ? DateTime.now().toString() : "",
+    );
+
+    final success = await controller.addOrUpdateItemGroup(
+      isEditing: isEditing,
+      itemGroup: itemGroupEntity,
+    );
+
+    if (success) {
+      Get.back();
+    }
   }
 }
 

@@ -12,16 +12,19 @@ class ItemController extends GetxController {
   final AddItemUseCase _addItemUseCase;
   final UpdateItemUseCase _updateItemUseCase;
   final DeleteItemUseCase _deleteItemUseCase;
+  final FetchItemCodeUsecases _fetchItemCodeUsecases;
 
   ItemController({
     required FetchAllItemsUseCase fetchItemsUseCase,
     required AddItemUseCase addItemUseCase,
     required UpdateItemUseCase updateItemUseCase,
     required DeleteItemUseCase deleteItemUseCase,
+    required FetchItemCodeUsecases fetchItemCodeUsecases,
   }) : _fetchItemsUseCase = fetchItemsUseCase,
        _addItemUseCase = addItemUseCase,
        _updateItemUseCase = updateItemUseCase,
-       _deleteItemUseCase = deleteItemUseCase;
+       _deleteItemUseCase = deleteItemUseCase,
+       _fetchItemCodeUsecases = fetchItemCodeUsecases;
 
   List<ItemEntity> items = [];
   bool isLoading = false;
@@ -52,6 +55,23 @@ class ItemController extends GetxController {
 
     isLoading = false;
     update();
+  }
+
+  Future<int> fetchItemCode(int itemGroupId) async {
+    final response = await _fetchItemCodeUsecases(itemGroupId);
+
+    return response.fold(
+      (failure) {
+        MessageServiceProvider.snackBar(
+          message: "فشل في جلب كود الصنف",
+          toastType: ToastType.error,
+        );
+        return 0;
+      },
+      (itemCode) {
+        return itemCode;
+      },
+    );
   }
 
   Future<bool> addOrUpdateItem({

@@ -45,7 +45,7 @@ class UnitGuidesController extends GetxController {
         );
       },
       (data) {
-        unitGuides = data;
+        unitGuides.assignAll(data);
       },
     );
 

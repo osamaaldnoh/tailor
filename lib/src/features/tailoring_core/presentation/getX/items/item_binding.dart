@@ -36,12 +36,18 @@ class ItemBinding implements Bindings {
       fenix: true,
     );
 
+    Get.lazyPut<FetchItemCodeUsecases>(
+      () => FetchItemCodeUsecases(repository: Get.find()),
+      fenix: true,
+    );
+
     Get.lazyPut(
       () => ItemController(
         fetchItemsUseCase: Get.find(),
         addItemUseCase: Get.find(),
         updateItemUseCase: Get.find(),
         deleteItemUseCase: Get.find(),
+        fetchItemCodeUsecases: Get.find(),
       ),
       fenix: true,
     );
