@@ -123,6 +123,58 @@ class ModelCategoriesController extends GetxController {
       orElse: () => ModelCategoryEntity.empty(),
     );
   }
+
+  // دالة لتقسيم التصنيفات إلى خطوات
+  List<List<ModelCategoryEntity>> splitCategoriesToSteps(
+    List<ModelCategoryEntity> categories, {
+    int itemsPerStep = 6,
+  }) {
+    final List<List<ModelCategoryEntity>> steps = [];
+
+    for (int i = 0; i < categories.length; i += itemsPerStep) {
+      final end = i + itemsPerStep;
+      steps.add(
+        categories.sublist(
+          i,
+          end > categories.length ? categories.length : end,
+        ),
+      );
+    }
+
+    return steps;
+  }
+
+  // الحصول على الخطوة الحالية
+  List<ModelCategoryEntity> getStepCategories(
+    List<ModelCategoryEntity> allCategories,
+    int step,
+    int itemsPerStep,
+  ) {
+    final startIndex = (step - 1) * itemsPerStep;
+    if (startIndex >= allCategories.length) return [];
+
+    final endIndex = startIndex + itemsPerStep;
+    return allCategories.sublist(
+      startIndex,
+      endIndex > allCategories.length ? allCategories.length : endIndex,
+    );
+  }
+
+  // List<List<ModelCategoryEntity>> splitCategoriesToSteps(
+  //   List<ModelCategoryEntity> categories, {
+  //   int perStep = 6,
+  // }) {
+  //   final List<List<ModelCategoryEntity>> steps = [];
+  //   for (int i = 0; i < categories.length; i += perStep) {
+  //     steps.add(
+  //       categories.sublist(
+  //         i,
+  //         (i + perStep > categories.length) ? categories.length : i + perStep,
+  //       ),
+  //     );
+  //   }
+  //   return steps;
+  // }
 }
 // import 'package:get/get.dart';
 // import 'package:tailoring/src/core/enums/status.dart';

@@ -418,6 +418,7 @@ class _AddItemWithUnitsWidgetState extends State<AddItemWithUnitsWidget> {
               Expanded(
                 child: DSInputField(
                   title: 'كود الصنف *',
+                  enabled: false,
                   hint: 'الكود',
                   initialValue: _itemCode,
                   onChanged: (value) => setState(() => _itemCode = value),

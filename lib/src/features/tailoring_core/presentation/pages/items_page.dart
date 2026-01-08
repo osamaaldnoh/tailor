@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:tailoring/src/core/constants/app_icons.dart';
 import 'package:tailoring/src/core/extensions/context_extensions.dart';
 import 'package:tailoring/src/core/extensions/style_context.dart';
+import 'package:tailoring/src/core/routes/app_routes.dart';
 import 'package:tailoring/src/core/utils/direction_utils.dart';
 import 'package:tailoring/src/core/widgets/app_bars/custom_app_bar.dart';
 import 'package:tailoring/src/core/widgets/buttons/custom_floating_action_button.dart';
@@ -101,16 +102,14 @@ class _ItemsPageState extends State<ItemsPage> {
         final model = items[index];
         final selected = index == selectedThobeIndex;
         return GestureDetector(
-          onTap: () => setState(() => selectedThobeIndex = index),
+          onTap: () => Get.toNamed(AppRoutes.itemDetailsPage),
+          // onTap: () => setState(() => selectedThobeIndex = index),
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 200),
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(8),
-              border: Border.all(
-                color: selected ? context.primaryColor : context.outlineColor,
-                width: selected ? 1.5 : 1,
-              ),
+              border: Border.all(color: context.outlineColor),
             ),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.start,
@@ -122,10 +121,7 @@ class _ItemsPageState extends State<ItemsPage> {
                 const SizedBox(height: 8),
                 Text(
                   model.name,
-                  style: context.bodyMedium?.apply(
-                    color:
-                        selected ? context.primaryColor : context.textPrimary,
-                  ),
+                  style: context.bodyMedium?.apply(color: context.textPrimary),
                 ),
               ],
             ),

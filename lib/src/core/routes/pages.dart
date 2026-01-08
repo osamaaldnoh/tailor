@@ -4,7 +4,12 @@ import 'package:tailoring/src/core/routes/app_routes.dart';
 import 'package:get/get.dart';
 import 'package:tailoring/src/features/main/presentation/getX/bottomnav_binding.dart';
 import 'package:tailoring/src/features/main/presentation/pages/bottom_nav_bar_page.dart';
+import 'package:tailoring/src/features/sale/presentation/getX/sale_binding.dart';
+import 'package:tailoring/src/features/sale/presentation/pages/category_selection_page.dart';
+import 'package:tailoring/src/features/sale/presentation/pages/pages.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/clothing_types/clothing_types_binding.dart';
+import 'package:tailoring/src/features/tailoring_core/presentation/getX/fabrics/fabric_category_binding.dart';
+import 'package:tailoring/src/features/tailoring_core/presentation/getX/fabrics/fabrics_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/item_group/item_group_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/item_unit/item_unit_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/items/item_binding.dart';
@@ -14,6 +19,9 @@ import 'package:tailoring/src/features/tailoring_core/presentation/getX/sewing_o
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/size_guide/size_guide_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/unit_guides/unit_guides_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/pages/clothing_types_page.dart';
+import 'package:tailoring/src/features/tailoring_core/presentation/pages/fabric_category_page.dart';
+import 'package:tailoring/src/features/tailoring_core/presentation/pages/fabrics_page.dart';
+import 'package:tailoring/src/features/tailoring_core/presentation/pages/item_details_page.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/pages/item_group_page.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/pages/items_page.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/pages/model_page.dart';
@@ -78,6 +86,29 @@ class AppPages {
         ItemUnitBinding(),
         ItemBinding(),
       ],
+    ),
+    GetPage(name: AppRoutes.itemDetailsPage, page: () => ItemDetailsPage()),
+    GetPage(name: AppRoutes.salePage, page: () => SalePage()),
+
+    GetPage(
+      name: AppRoutes.categorySelectionPage,
+      page: () => CategorySelectionPage(),
+      bindings: [
+        ModelCategoriesBinding(), ModelsBinding(),
+        //  SaleBinding()
+      ],
+    ),
+
+    GetPage(
+      name: AppRoutes.fabricCategoriesPage,
+      page: () => FabricCategoriesPage(),
+      binding: FabricCategoryBinding(),
+    ),
+
+    GetPage(
+      name: AppRoutes.fabricsPage,
+      page: () => FabricsPage(),
+      bindings: [FabricCategoryBinding(), FabricsBinding()],
     ),
   ];
 }

@@ -46,6 +46,7 @@ class DSInputField extends StatefulWidget {
   final TextStyle? errorStyle;
   final bool? isRequired;
   final String? initialValue;
+  final double? marginTop;
 
   const DSInputField({
     super.key,
@@ -87,6 +88,7 @@ class DSInputField extends StatefulWidget {
     this.title,
     this.titleStyle,
     this.initialValue,
+    this.marginTop,
   });
 
   @override
@@ -120,63 +122,66 @@ class _DSInputFieldState extends State<DSInputField> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (widget.title != null) ...[
-          RichText(
-            text: TextSpan(
-              text: widget.title,
-              style: widget.titleStyle ?? context.subLabelMedium,
-              children: [
-                if (widget.isRequired!)
-                  TextSpan(
-                    text: ' *',
-                    style: TextStyle(color: theme.colorScheme.error),
-                  ),
-              ],
+    return Padding(
+      padding: EdgeInsets.only(top: widget.marginTop ?? 8.0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (widget.title != null) ...[
+            RichText(
+              text: TextSpan(
+                text: widget.title,
+                style: widget.titleStyle ?? context.subLabelMedium,
+                children: [
+                  if (widget.isRequired!)
+                    TextSpan(
+                      text: ' *',
+                      style: TextStyle(color: theme.colorScheme.error),
+                    ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(height: DesignTokens.spaceS),
-        ],
+            const SizedBox(height: DesignTokens.spaceS),
+          ],
 
-        TextFormField(
-          controller: _controller,
-          focusNode: widget.focusNode,
-          obscureText: _obscureText,
-          readOnly: widget.readOnly,
-          enabled: widget.enabled,
-          autofocus: widget.autofocus,
-          maxLines: widget.maxLines,
-          minLines: widget.minLines,
-          maxLength: widget.maxLength,
-          keyboardType: _getInputType(),
-          textInputAction: widget.textInputAction ?? _getInputAction(),
-          inputFormatters: widget.inputFormatters,
-          style: _getInputStyle(context),
-          decoration: _buildInputDecoration(context, colorScheme),
-          onChanged: (value) {
-            if (widget.onChanged != null) widget.onChanged!(value);
-            setState(() {});
-          },
-          onTap: widget.onTap,
-          onEditingComplete: () {
-            widget.onEditingComplete?.call();
-            _moveToNextFocus(context);
-          },
-          validator: widget.validator,
-        ),
-        if (widget.helperText != null) ...[
-          const SizedBox(height: DesignTokens.spaceXS),
-          Text(
-            widget.helperText!,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: colorScheme.onSurfaceVariant,
-            ),
+          TextFormField(
+            controller: _controller,
+            focusNode: widget.focusNode,
+            obscureText: _obscureText,
+            readOnly: widget.readOnly,
+            enabled: widget.enabled,
+            autofocus: widget.autofocus,
+            maxLines: widget.maxLines,
+            minLines: widget.minLines,
+            maxLength: widget.maxLength,
+            keyboardType: _getInputType(),
+            textInputAction: widget.textInputAction ?? _getInputAction(),
+            inputFormatters: widget.inputFormatters,
+            style: _getInputStyle(context),
+            decoration: _buildInputDecoration(context, colorScheme),
+            onChanged: (value) {
+              if (widget.onChanged != null) widget.onChanged!(value);
+              setState(() {});
+            },
+            onTap: widget.onTap,
+            onEditingComplete: () {
+              widget.onEditingComplete?.call();
+              _moveToNextFocus(context);
+            },
+            validator: widget.validator,
           ),
+          if (widget.helperText != null) ...[
+            const SizedBox(height: DesignTokens.spaceXS),
+            Text(
+              widget.helperText!,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
         ],
-      ],
-    ).tP8;
+      ),
+    );
   }
 
   InputDecoration _buildInputDecoration(

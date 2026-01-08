@@ -5522,6 +5522,2735 @@ class ItemsTypesTableCompanion extends UpdateCompanion<ItemsTypesModel> {
   }
 }
 
+class $FabricCategoryTableTable extends FabricCategoryTable
+    with TableInfo<$FabricCategoryTableTable, FabricCategoryModel> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FabricCategoryTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _noteMeta = const VerificationMeta('note');
+  @override
+  late final GeneratedColumn<String> note = GeneratedColumn<String>(
+    'note',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdByMeta = const VerificationMeta(
+    'createdBy',
+  );
+  @override
+  late final GeneratedColumn<int> createdBy = GeneratedColumn<int>(
+    'created_by',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedByMeta = const VerificationMeta(
+    'updatedBy',
+  );
+  @override
+  late final GeneratedColumn<int> updatedBy = GeneratedColumn<int>(
+    'updated_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<String> deletedAt = GeneratedColumn<String>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    name,
+    note,
+    createdAt,
+    createdBy,
+    updatedAt,
+    updatedBy,
+    deletedAt,
+    isDeleted,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fabric_category_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FabricCategoryModel> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('note')) {
+      context.handle(
+        _noteMeta,
+        note.isAcceptableOrUnknown(data['note']!, _noteMeta),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('created_by')) {
+      context.handle(
+        _createdByMeta,
+        createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdByMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('updated_by')) {
+      context.handle(
+        _updatedByMeta,
+        updatedBy.isAcceptableOrUnknown(data['updated_by']!, _updatedByMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FabricCategoryModel map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FabricCategoryModel(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      name:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}name'],
+          )!,
+      note: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}note'],
+      ),
+      createdAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}created_at'],
+          )!,
+      createdBy:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}created_by'],
+          )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      ),
+      updatedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_by'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      isDeleted:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.bool,
+            data['${effectivePrefix}is_deleted'],
+          )!,
+    );
+  }
+
+  @override
+  $FabricCategoryTableTable createAlias(String alias) {
+    return $FabricCategoryTableTable(attachedDatabase, alias);
+  }
+}
+
+class FabricCategoryTableCompanion
+    extends UpdateCompanion<FabricCategoryModel> {
+  final Value<int> id;
+  final Value<String> name;
+  final Value<String?> note;
+  final Value<String> createdAt;
+  final Value<int> createdBy;
+  final Value<String?> updatedAt;
+  final Value<int?> updatedBy;
+  final Value<String?> deletedAt;
+  final Value<bool> isDeleted;
+  const FabricCategoryTableCompanion({
+    this.id = const Value.absent(),
+    this.name = const Value.absent(),
+    this.note = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+  });
+  FabricCategoryTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String name,
+    this.note = const Value.absent(),
+    required String createdAt,
+    required int createdBy,
+    this.updatedAt = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+  }) : name = Value(name),
+       createdAt = Value(createdAt),
+       createdBy = Value(createdBy);
+  static Insertable<FabricCategoryModel> custom({
+    Expression<int>? id,
+    Expression<String>? name,
+    Expression<String>? note,
+    Expression<String>? createdAt,
+    Expression<int>? createdBy,
+    Expression<String>? updatedAt,
+    Expression<int>? updatedBy,
+    Expression<String>? deletedAt,
+    Expression<bool>? isDeleted,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (note != null) 'note': note,
+      if (createdAt != null) 'created_at': createdAt,
+      if (createdBy != null) 'created_by': createdBy,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (updatedBy != null) 'updated_by': updatedBy,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+    });
+  }
+
+  FabricCategoryTableCompanion copyWith({
+    Value<int>? id,
+    Value<String>? name,
+    Value<String?>? note,
+    Value<String>? createdAt,
+    Value<int>? createdBy,
+    Value<String?>? updatedAt,
+    Value<int?>? updatedBy,
+    Value<String?>? deletedAt,
+    Value<bool>? isDeleted,
+  }) {
+    return FabricCategoryTableCompanion(
+      id: id ?? this.id,
+      name: name ?? this.name,
+      note: note ?? this.note,
+      createdAt: createdAt ?? this.createdAt,
+      createdBy: createdBy ?? this.createdBy,
+      updatedAt: updatedAt ?? this.updatedAt,
+      updatedBy: updatedBy ?? this.updatedBy,
+      deletedAt: deletedAt ?? this.deletedAt,
+      isDeleted: isDeleted ?? this.isDeleted,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (note.present) {
+      map['note'] = Variable<String>(note.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (createdBy.present) {
+      map['created_by'] = Variable<int>(createdBy.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (updatedBy.present) {
+      map['updated_by'] = Variable<int>(updatedBy.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FabricCategoryTableCompanion(')
+          ..write('id: $id, ')
+          ..write('name: $name, ')
+          ..write('note: $note, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('isDeleted: $isDeleted')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $FabricsTableTable extends FabricsTable
+    with TableInfo<$FabricsTableTable, FabricsModel> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $FabricsTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _fabricCodeMeta = const VerificationMeta(
+    'fabricCode',
+  );
+  @override
+  late final GeneratedColumn<String> fabricCode = GeneratedColumn<String>(
+    'fabric_code',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fabricNameMeta = const VerificationMeta(
+    'fabricName',
+  );
+  @override
+  late final GeneratedColumn<String> fabricName = GeneratedColumn<String>(
+    'fabric_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _imageMeta = const VerificationMeta('image');
+  @override
+  late final GeneratedColumn<Uint8List> image = GeneratedColumn<Uint8List>(
+    'image',
+    aliasedName,
+    true,
+    type: DriftSqlType.blob,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _fabricCategoryIdMeta = const VerificationMeta(
+    'fabricCategoryId',
+  );
+  @override
+  late final GeneratedColumn<int> fabricCategoryId = GeneratedColumn<int>(
+    'fabric_category_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  late final GeneratedColumnWithTypeConverter<List<Color>, String> colors =
+      GeneratedColumn<String>(
+        'colors',
+        aliasedName,
+        false,
+        type: DriftSqlType.string,
+        requiredDuringInsert: true,
+      ).withConverter<List<Color>>($FabricsTableTable.$convertercolors);
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdByMeta = const VerificationMeta(
+    'createdBy',
+  );
+  @override
+  late final GeneratedColumn<int> createdBy = GeneratedColumn<int>(
+    'created_by',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedByMeta = const VerificationMeta(
+    'updatedBy',
+  );
+  @override
+  late final GeneratedColumn<int> updatedBy = GeneratedColumn<int>(
+    'updated_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<String> deletedAt = GeneratedColumn<String>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _isDeletedMeta = const VerificationMeta(
+    'isDeleted',
+  );
+  @override
+  late final GeneratedColumn<bool> isDeleted = GeneratedColumn<bool>(
+    'is_deleted',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("is_deleted" IN (0, 1))',
+    ),
+    defaultValue: const Constant(false),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    fabricCode,
+    fabricName,
+    image,
+    fabricCategoryId,
+    colors,
+    createdAt,
+    createdBy,
+    updatedAt,
+    updatedBy,
+    deletedAt,
+    isDeleted,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'fabrics_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<FabricsModel> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('fabric_code')) {
+      context.handle(
+        _fabricCodeMeta,
+        fabricCode.isAcceptableOrUnknown(data['fabric_code']!, _fabricCodeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fabricCodeMeta);
+    }
+    if (data.containsKey('fabric_name')) {
+      context.handle(
+        _fabricNameMeta,
+        fabricName.isAcceptableOrUnknown(data['fabric_name']!, _fabricNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fabricNameMeta);
+    }
+    if (data.containsKey('image')) {
+      context.handle(
+        _imageMeta,
+        image.isAcceptableOrUnknown(data['image']!, _imageMeta),
+      );
+    }
+    if (data.containsKey('fabric_category_id')) {
+      context.handle(
+        _fabricCategoryIdMeta,
+        fabricCategoryId.isAcceptableOrUnknown(
+          data['fabric_category_id']!,
+          _fabricCategoryIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_fabricCategoryIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('created_by')) {
+      context.handle(
+        _createdByMeta,
+        createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdByMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('updated_by')) {
+      context.handle(
+        _updatedByMeta,
+        updatedBy.isAcceptableOrUnknown(data['updated_by']!, _updatedByMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('is_deleted')) {
+      context.handle(
+        _isDeletedMeta,
+        isDeleted.isAcceptableOrUnknown(data['is_deleted']!, _isDeletedMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  FabricsModel map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return FabricsModel(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      fabricCode:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}fabric_code'],
+          )!,
+      fabricName:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}fabric_name'],
+          )!,
+      image: attachedDatabase.typeMapping.read(
+        DriftSqlType.blob,
+        data['${effectivePrefix}image'],
+      ),
+      fabricCategoryId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}fabric_category_id'],
+          )!,
+      colors: $FabricsTableTable.$convertercolors.fromSql(
+        attachedDatabase.typeMapping.read(
+          DriftSqlType.string,
+          data['${effectivePrefix}colors'],
+        )!,
+      ),
+      createdAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}created_at'],
+          )!,
+      createdBy:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}created_by'],
+          )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      ),
+      updatedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_by'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      isDeleted:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.bool,
+            data['${effectivePrefix}is_deleted'],
+          )!,
+    );
+  }
+
+  @override
+  $FabricsTableTable createAlias(String alias) {
+    return $FabricsTableTable(attachedDatabase, alias);
+  }
+
+  static TypeConverter<List<Color>, String> $convertercolors =
+      const ColorListConverter();
+}
+
+class FabricsTableCompanion extends UpdateCompanion<FabricsModel> {
+  final Value<int> id;
+  final Value<String> fabricCode;
+  final Value<String> fabricName;
+  final Value<Uint8List?> image;
+  final Value<int> fabricCategoryId;
+  final Value<List<Color>> colors;
+  final Value<String> createdAt;
+  final Value<int> createdBy;
+  final Value<String?> updatedAt;
+  final Value<int?> updatedBy;
+  final Value<String?> deletedAt;
+  final Value<bool> isDeleted;
+  const FabricsTableCompanion({
+    this.id = const Value.absent(),
+    this.fabricCode = const Value.absent(),
+    this.fabricName = const Value.absent(),
+    this.image = const Value.absent(),
+    this.fabricCategoryId = const Value.absent(),
+    this.colors = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+  });
+  FabricsTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String fabricCode,
+    required String fabricName,
+    this.image = const Value.absent(),
+    required int fabricCategoryId,
+    required List<Color> colors,
+    required String createdAt,
+    required int createdBy,
+    this.updatedAt = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.isDeleted = const Value.absent(),
+  }) : fabricCode = Value(fabricCode),
+       fabricName = Value(fabricName),
+       fabricCategoryId = Value(fabricCategoryId),
+       colors = Value(colors),
+       createdAt = Value(createdAt),
+       createdBy = Value(createdBy);
+  static Insertable<FabricsModel> custom({
+    Expression<int>? id,
+    Expression<String>? fabricCode,
+    Expression<String>? fabricName,
+    Expression<Uint8List>? image,
+    Expression<int>? fabricCategoryId,
+    Expression<String>? colors,
+    Expression<String>? createdAt,
+    Expression<int>? createdBy,
+    Expression<String>? updatedAt,
+    Expression<int>? updatedBy,
+    Expression<String>? deletedAt,
+    Expression<bool>? isDeleted,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (fabricCode != null) 'fabric_code': fabricCode,
+      if (fabricName != null) 'fabric_name': fabricName,
+      if (image != null) 'image': image,
+      if (fabricCategoryId != null) 'fabric_category_id': fabricCategoryId,
+      if (colors != null) 'colors': colors,
+      if (createdAt != null) 'created_at': createdAt,
+      if (createdBy != null) 'created_by': createdBy,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (updatedBy != null) 'updated_by': updatedBy,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (isDeleted != null) 'is_deleted': isDeleted,
+    });
+  }
+
+  FabricsTableCompanion copyWith({
+    Value<int>? id,
+    Value<String>? fabricCode,
+    Value<String>? fabricName,
+    Value<Uint8List?>? image,
+    Value<int>? fabricCategoryId,
+    Value<List<Color>>? colors,
+    Value<String>? createdAt,
+    Value<int>? createdBy,
+    Value<String?>? updatedAt,
+    Value<int?>? updatedBy,
+    Value<String?>? deletedAt,
+    Value<bool>? isDeleted,
+  }) {
+    return FabricsTableCompanion(
+      id: id ?? this.id,
+      fabricCode: fabricCode ?? this.fabricCode,
+      fabricName: fabricName ?? this.fabricName,
+      image: image ?? this.image,
+      fabricCategoryId: fabricCategoryId ?? this.fabricCategoryId,
+      colors: colors ?? this.colors,
+      createdAt: createdAt ?? this.createdAt,
+      createdBy: createdBy ?? this.createdBy,
+      updatedAt: updatedAt ?? this.updatedAt,
+      updatedBy: updatedBy ?? this.updatedBy,
+      deletedAt: deletedAt ?? this.deletedAt,
+      isDeleted: isDeleted ?? this.isDeleted,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (fabricCode.present) {
+      map['fabric_code'] = Variable<String>(fabricCode.value);
+    }
+    if (fabricName.present) {
+      map['fabric_name'] = Variable<String>(fabricName.value);
+    }
+    if (image.present) {
+      map['image'] = Variable<Uint8List>(image.value);
+    }
+    if (fabricCategoryId.present) {
+      map['fabric_category_id'] = Variable<int>(fabricCategoryId.value);
+    }
+    if (colors.present) {
+      map['colors'] = Variable<String>(
+        $FabricsTableTable.$convertercolors.toSql(colors.value),
+      );
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (createdBy.present) {
+      map['created_by'] = Variable<int>(createdBy.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (updatedBy.present) {
+      map['updated_by'] = Variable<int>(updatedBy.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (isDeleted.present) {
+      map['is_deleted'] = Variable<bool>(isDeleted.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('FabricsTableCompanion(')
+          ..write('id: $id, ')
+          ..write('fabricCode: $fabricCode, ')
+          ..write('fabricName: $fabricName, ')
+          ..write('image: $image, ')
+          ..write('fabricCategoryId: $fabricCategoryId, ')
+          ..write('colors: $colors, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('isDeleted: $isDeleted')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $ModelDetailTableTable extends ModelDetailTable
+    with TableInfo<$ModelDetailTableTable, ModelDetailModel> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $ModelDetailTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _billIdMeta = const VerificationMeta('billId');
+  @override
+  late final GeneratedColumn<int> billId = GeneratedColumn<int>(
+    'bill_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<int> itemId = GeneratedColumn<int>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _modelIdMeta = const VerificationMeta(
+    'modelId',
+  );
+  @override
+  late final GeneratedColumn<int> modelId = GeneratedColumn<int>(
+    'model_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    billId,
+    itemId,
+    createdAt,
+    updatedAt,
+    modelId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'model_detail_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<ModelDetailModel> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('bill_id')) {
+      context.handle(
+        _billIdMeta,
+        billId.isAcceptableOrUnknown(data['bill_id']!, _billIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_billIdMeta);
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('model_id')) {
+      context.handle(
+        _modelIdMeta,
+        modelId.isAcceptableOrUnknown(data['model_id']!, _modelIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_modelIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  ModelDetailModel map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return ModelDetailModel(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      billId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}bill_id'],
+          )!,
+      itemId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}item_id'],
+          )!,
+      createdAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}created_at'],
+          )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      ),
+      modelId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}model_id'],
+          )!,
+    );
+  }
+
+  @override
+  $ModelDetailTableTable createAlias(String alias) {
+    return $ModelDetailTableTable(attachedDatabase, alias);
+  }
+}
+
+class ModelDetailTableCompanion extends UpdateCompanion<ModelDetailModel> {
+  final Value<int> id;
+  final Value<int> billId;
+  final Value<int> itemId;
+  final Value<String> createdAt;
+  final Value<String?> updatedAt;
+  final Value<int> modelId;
+  const ModelDetailTableCompanion({
+    this.id = const Value.absent(),
+    this.billId = const Value.absent(),
+    this.itemId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.modelId = const Value.absent(),
+  });
+  ModelDetailTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int billId,
+    required int itemId,
+    required String createdAt,
+    this.updatedAt = const Value.absent(),
+    required int modelId,
+  }) : billId = Value(billId),
+       itemId = Value(itemId),
+       createdAt = Value(createdAt),
+       modelId = Value(modelId);
+  static Insertable<ModelDetailModel> custom({
+    Expression<int>? id,
+    Expression<int>? billId,
+    Expression<int>? itemId,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<int>? modelId,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (billId != null) 'bill_id': billId,
+      if (itemId != null) 'item_id': itemId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (modelId != null) 'model_id': modelId,
+    });
+  }
+
+  ModelDetailTableCompanion copyWith({
+    Value<int>? id,
+    Value<int>? billId,
+    Value<int>? itemId,
+    Value<String>? createdAt,
+    Value<String?>? updatedAt,
+    Value<int>? modelId,
+  }) {
+    return ModelDetailTableCompanion(
+      id: id ?? this.id,
+      billId: billId ?? this.billId,
+      itemId: itemId ?? this.itemId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      modelId: modelId ?? this.modelId,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (billId.present) {
+      map['bill_id'] = Variable<int>(billId.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<int>(itemId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (modelId.present) {
+      map['model_id'] = Variable<int>(modelId.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('ModelDetailTableCompanion(')
+          ..write('id: $id, ')
+          ..write('billId: $billId, ')
+          ..write('itemId: $itemId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('modelId: $modelId')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PaymentMethodTableTable extends PaymentMethodTable
+    with TableInfo<$PaymentMethodTableTable, PaymentMethodModel> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PaymentMethodTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _methodNameMeta = const VerificationMeta(
+    'methodName',
+  );
+  @override
+  late final GeneratedColumn<String> methodName = GeneratedColumn<String>(
+    'method_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [id, methodName];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'payment_method_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PaymentMethodModel> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('method_name')) {
+      context.handle(
+        _methodNameMeta,
+        methodName.isAcceptableOrUnknown(data['method_name']!, _methodNameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_methodNameMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PaymentMethodModel map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PaymentMethodModel(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      methodName:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}method_name'],
+          )!,
+    );
+  }
+
+  @override
+  $PaymentMethodTableTable createAlias(String alias) {
+    return $PaymentMethodTableTable(attachedDatabase, alias);
+  }
+}
+
+class PaymentMethodTableCompanion extends UpdateCompanion<PaymentMethodModel> {
+  final Value<int> id;
+  final Value<String> methodName;
+  const PaymentMethodTableCompanion({
+    this.id = const Value.absent(),
+    this.methodName = const Value.absent(),
+  });
+  PaymentMethodTableCompanion.insert({
+    this.id = const Value.absent(),
+    required String methodName,
+  }) : methodName = Value(methodName);
+  static Insertable<PaymentMethodModel> custom({
+    Expression<int>? id,
+    Expression<String>? methodName,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (methodName != null) 'method_name': methodName,
+    });
+  }
+
+  PaymentMethodTableCompanion copyWith({
+    Value<int>? id,
+    Value<String>? methodName,
+  }) {
+    return PaymentMethodTableCompanion(
+      id: id ?? this.id,
+      methodName: methodName ?? this.methodName,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (methodName.present) {
+      map['method_name'] = Variable<String>(methodName.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentMethodTableCompanion(')
+          ..write('id: $id, ')
+          ..write('methodName: $methodName')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SaleDetailTableTable extends SaleDetailTable
+    with TableInfo<$SaleDetailTableTable, SaleDetailModel> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SaleDetailTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _billIdMeta = const VerificationMeta('billId');
+  @override
+  late final GeneratedColumn<int> billId = GeneratedColumn<int>(
+    'bill_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _qtyMeta = const VerificationMeta('qty');
+  @override
+  late final GeneratedColumn<double> qty = GeneratedColumn<double>(
+    'qty',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitPriceMeta = const VerificationMeta(
+    'unitPrice',
+  );
+  @override
+  late final GeneratedColumn<double> unitPrice = GeneratedColumn<double>(
+    'unit_price',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rowTotalMeta = const VerificationMeta(
+    'rowTotal',
+  );
+  @override
+  late final GeneratedColumn<double> rowTotal = GeneratedColumn<double>(
+    'row_total',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<int> status = GeneratedColumn<int>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<String> deletedAt = GeneratedColumn<String>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdByMeta = const VerificationMeta(
+    'createdBy',
+  );
+  @override
+  late final GeneratedColumn<int> createdBy = GeneratedColumn<int>(
+    'created_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedByMeta = const VerificationMeta(
+    'updatedBy',
+  );
+  @override
+  late final GeneratedColumn<int> updatedBy = GeneratedColumn<int>(
+    'updated_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<int> itemId = GeneratedColumn<int>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    billId,
+    qty,
+    unitPrice,
+    rowTotal,
+    status,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    createdBy,
+    updatedBy,
+    itemId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sale_detail_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SaleDetailModel> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('bill_id')) {
+      context.handle(
+        _billIdMeta,
+        billId.isAcceptableOrUnknown(data['bill_id']!, _billIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_billIdMeta);
+    }
+    if (data.containsKey('qty')) {
+      context.handle(
+        _qtyMeta,
+        qty.isAcceptableOrUnknown(data['qty']!, _qtyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_qtyMeta);
+    }
+    if (data.containsKey('unit_price')) {
+      context.handle(
+        _unitPriceMeta,
+        unitPrice.isAcceptableOrUnknown(data['unit_price']!, _unitPriceMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unitPriceMeta);
+    }
+    if (data.containsKey('row_total')) {
+      context.handle(
+        _rowTotalMeta,
+        rowTotal.isAcceptableOrUnknown(data['row_total']!, _rowTotalMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rowTotalMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('created_by')) {
+      context.handle(
+        _createdByMeta,
+        createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta),
+      );
+    }
+    if (data.containsKey('updated_by')) {
+      context.handle(
+        _updatedByMeta,
+        updatedBy.isAcceptableOrUnknown(data['updated_by']!, _updatedByMeta),
+      );
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SaleDetailModel map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SaleDetailModel(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      billId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}bill_id'],
+          )!,
+      qty:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.double,
+            data['${effectivePrefix}qty'],
+          )!,
+      unitPrice:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.double,
+            data['${effectivePrefix}unit_price'],
+          )!,
+      rowTotal:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.double,
+            data['${effectivePrefix}row_total'],
+          )!,
+      status:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}status'],
+          )!,
+      createdAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}created_at'],
+          )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      createdBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_by'],
+      ),
+      updatedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_by'],
+      ),
+      itemId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}item_id'],
+          )!,
+    );
+  }
+
+  @override
+  $SaleDetailTableTable createAlias(String alias) {
+    return $SaleDetailTableTable(attachedDatabase, alias);
+  }
+}
+
+class SaleDetailTableCompanion extends UpdateCompanion<SaleDetailModel> {
+  final Value<int> id;
+  final Value<int> billId;
+  final Value<double> qty;
+  final Value<double> unitPrice;
+  final Value<double> rowTotal;
+  final Value<int> status;
+  final Value<String> createdAt;
+  final Value<String?> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<int?> createdBy;
+  final Value<int?> updatedBy;
+  final Value<int> itemId;
+  const SaleDetailTableCompanion({
+    this.id = const Value.absent(),
+    this.billId = const Value.absent(),
+    this.qty = const Value.absent(),
+    this.unitPrice = const Value.absent(),
+    this.rowTotal = const Value.absent(),
+    this.status = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.itemId = const Value.absent(),
+  });
+  SaleDetailTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int billId,
+    required double qty,
+    required double unitPrice,
+    required double rowTotal,
+    required int status,
+    required String createdAt,
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    required int itemId,
+  }) : billId = Value(billId),
+       qty = Value(qty),
+       unitPrice = Value(unitPrice),
+       rowTotal = Value(rowTotal),
+       status = Value(status),
+       createdAt = Value(createdAt),
+       itemId = Value(itemId);
+  static Insertable<SaleDetailModel> custom({
+    Expression<int>? id,
+    Expression<int>? billId,
+    Expression<double>? qty,
+    Expression<double>? unitPrice,
+    Expression<double>? rowTotal,
+    Expression<int>? status,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<int>? createdBy,
+    Expression<int>? updatedBy,
+    Expression<int>? itemId,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (billId != null) 'bill_id': billId,
+      if (qty != null) 'qty': qty,
+      if (unitPrice != null) 'unit_price': unitPrice,
+      if (rowTotal != null) 'row_total': rowTotal,
+      if (status != null) 'status': status,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (createdBy != null) 'created_by': createdBy,
+      if (updatedBy != null) 'updated_by': updatedBy,
+      if (itemId != null) 'item_id': itemId,
+    });
+  }
+
+  SaleDetailTableCompanion copyWith({
+    Value<int>? id,
+    Value<int>? billId,
+    Value<double>? qty,
+    Value<double>? unitPrice,
+    Value<double>? rowTotal,
+    Value<int>? status,
+    Value<String>? createdAt,
+    Value<String?>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<int?>? createdBy,
+    Value<int?>? updatedBy,
+    Value<int>? itemId,
+  }) {
+    return SaleDetailTableCompanion(
+      id: id ?? this.id,
+      billId: billId ?? this.billId,
+      qty: qty ?? this.qty,
+      unitPrice: unitPrice ?? this.unitPrice,
+      rowTotal: rowTotal ?? this.rowTotal,
+      status: status ?? this.status,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
+      itemId: itemId ?? this.itemId,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (billId.present) {
+      map['bill_id'] = Variable<int>(billId.value);
+    }
+    if (qty.present) {
+      map['qty'] = Variable<double>(qty.value);
+    }
+    if (unitPrice.present) {
+      map['unit_price'] = Variable<double>(unitPrice.value);
+    }
+    if (rowTotal.present) {
+      map['row_total'] = Variable<double>(rowTotal.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<int>(status.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (createdBy.present) {
+      map['created_by'] = Variable<int>(createdBy.value);
+    }
+    if (updatedBy.present) {
+      map['updated_by'] = Variable<int>(updatedBy.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<int>(itemId.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SaleDetailTableCompanion(')
+          ..write('id: $id, ')
+          ..write('billId: $billId, ')
+          ..write('qty: $qty, ')
+          ..write('unitPrice: $unitPrice, ')
+          ..write('rowTotal: $rowTotal, ')
+          ..write('status: $status, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('itemId: $itemId')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SalesBillTableTable extends SalesBillTable
+    with TableInfo<$SalesBillTableTable, SalesBillModel> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SalesBillTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<int> id = GeneratedColumn<int>(
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _customerIdMeta = const VerificationMeta(
+    'customerId',
+  );
+  @override
+  late final GeneratedColumn<int> customerId = GeneratedColumn<int>(
+    'customer_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _invoiceDateMeta = const VerificationMeta(
+    'invoiceDate',
+  );
+  @override
+  late final GeneratedColumn<String> invoiceDate = GeneratedColumn<String>(
+    'invoice_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _subTotalMeta = const VerificationMeta(
+    'subTotal',
+  );
+  @override
+  late final GeneratedColumn<double> subTotal = GeneratedColumn<double>(
+    'sub_total',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalTaxMeta = const VerificationMeta(
+    'totalTax',
+  );
+  @override
+  late final GeneratedColumn<double> totalTax = GeneratedColumn<double>(
+    'total_tax',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentMethodIdMeta = const VerificationMeta(
+    'paymentMethodId',
+  );
+  @override
+  late final GeneratedColumn<int> paymentMethodId = GeneratedColumn<int>(
+    'payment_method_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalDiscountMeta = const VerificationMeta(
+    'totalDiscount',
+  );
+  @override
+  late final GeneratedColumn<double> totalDiscount = GeneratedColumn<double>(
+    'total_discount',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _grandTotalMeta = const VerificationMeta(
+    'grandTotal',
+  );
+  @override
+  late final GeneratedColumn<double> grandTotal = GeneratedColumn<double>(
+    'grand_total',
+    aliasedName,
+    false,
+    type: DriftSqlType.double,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _notesMeta = const VerificationMeta('notes');
+  @override
+  late final GeneratedColumn<String> notes = GeneratedColumn<String>(
+    'notes',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<String> deletedAt = GeneratedColumn<String>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _createdByMeta = const VerificationMeta(
+    'createdBy',
+  );
+  @override
+  late final GeneratedColumn<int> createdBy = GeneratedColumn<int>(
+    'created_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedByMeta = const VerificationMeta(
+    'updatedBy',
+  );
+  @override
+  late final GeneratedColumn<int> updatedBy = GeneratedColumn<int>(
+    'updated_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    customerId,
+    invoiceDate,
+    subTotal,
+    totalTax,
+    paymentMethodId,
+    totalDiscount,
+    grandTotal,
+    notes,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    createdBy,
+    updatedBy,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sales_bill_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SalesBillModel> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    }
+    if (data.containsKey('customer_id')) {
+      context.handle(
+        _customerIdMeta,
+        customerId.isAcceptableOrUnknown(data['customer_id']!, _customerIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_customerIdMeta);
+    }
+    if (data.containsKey('invoice_date')) {
+      context.handle(
+        _invoiceDateMeta,
+        invoiceDate.isAcceptableOrUnknown(
+          data['invoice_date']!,
+          _invoiceDateMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_invoiceDateMeta);
+    }
+    if (data.containsKey('sub_total')) {
+      context.handle(
+        _subTotalMeta,
+        subTotal.isAcceptableOrUnknown(data['sub_total']!, _subTotalMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_subTotalMeta);
+    }
+    if (data.containsKey('total_tax')) {
+      context.handle(
+        _totalTaxMeta,
+        totalTax.isAcceptableOrUnknown(data['total_tax']!, _totalTaxMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_totalTaxMeta);
+    }
+    if (data.containsKey('payment_method_id')) {
+      context.handle(
+        _paymentMethodIdMeta,
+        paymentMethodId.isAcceptableOrUnknown(
+          data['payment_method_id']!,
+          _paymentMethodIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_paymentMethodIdMeta);
+    }
+    if (data.containsKey('total_discount')) {
+      context.handle(
+        _totalDiscountMeta,
+        totalDiscount.isAcceptableOrUnknown(
+          data['total_discount']!,
+          _totalDiscountMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalDiscountMeta);
+    }
+    if (data.containsKey('grand_total')) {
+      context.handle(
+        _grandTotalMeta,
+        grandTotal.isAcceptableOrUnknown(data['grand_total']!, _grandTotalMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_grandTotalMeta);
+    }
+    if (data.containsKey('notes')) {
+      context.handle(
+        _notesMeta,
+        notes.isAcceptableOrUnknown(data['notes']!, _notesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_notesMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('created_by')) {
+      context.handle(
+        _createdByMeta,
+        createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta),
+      );
+    }
+    if (data.containsKey('updated_by')) {
+      context.handle(
+        _updatedByMeta,
+        updatedBy.isAcceptableOrUnknown(data['updated_by']!, _updatedByMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SalesBillModel map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SalesBillModel(
+      id:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}id'],
+          )!,
+      customerId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}customer_id'],
+          )!,
+      invoiceDate:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}invoice_date'],
+          )!,
+      subTotal:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.double,
+            data['${effectivePrefix}sub_total'],
+          )!,
+      totalTax:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.double,
+            data['${effectivePrefix}total_tax'],
+          )!,
+      paymentMethodId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}payment_method_id'],
+          )!,
+      totalDiscount:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.double,
+            data['${effectivePrefix}total_discount'],
+          )!,
+      grandTotal:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.double,
+            data['${effectivePrefix}grand_total'],
+          )!,
+      notes:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}notes'],
+          )!,
+      createdAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}created_at'],
+          )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      createdBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_by'],
+      ),
+      updatedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_by'],
+      ),
+    );
+  }
+
+  @override
+  $SalesBillTableTable createAlias(String alias) {
+    return $SalesBillTableTable(attachedDatabase, alias);
+  }
+}
+
+class SalesBillTableCompanion extends UpdateCompanion<SalesBillModel> {
+  final Value<int> id;
+  final Value<int> customerId;
+  final Value<String> invoiceDate;
+  final Value<double> subTotal;
+  final Value<double> totalTax;
+  final Value<int> paymentMethodId;
+  final Value<double> totalDiscount;
+  final Value<double> grandTotal;
+  final Value<String> notes;
+  final Value<String> createdAt;
+  final Value<String?> updatedAt;
+  final Value<String?> deletedAt;
+  final Value<int?> createdBy;
+  final Value<int?> updatedBy;
+  const SalesBillTableCompanion({
+    this.id = const Value.absent(),
+    this.customerId = const Value.absent(),
+    this.invoiceDate = const Value.absent(),
+    this.subTotal = const Value.absent(),
+    this.totalTax = const Value.absent(),
+    this.paymentMethodId = const Value.absent(),
+    this.totalDiscount = const Value.absent(),
+    this.grandTotal = const Value.absent(),
+    this.notes = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+  });
+  SalesBillTableCompanion.insert({
+    this.id = const Value.absent(),
+    required int customerId,
+    required String invoiceDate,
+    required double subTotal,
+    required double totalTax,
+    required int paymentMethodId,
+    required double totalDiscount,
+    required double grandTotal,
+    required String notes,
+    required String createdAt,
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+  }) : customerId = Value(customerId),
+       invoiceDate = Value(invoiceDate),
+       subTotal = Value(subTotal),
+       totalTax = Value(totalTax),
+       paymentMethodId = Value(paymentMethodId),
+       totalDiscount = Value(totalDiscount),
+       grandTotal = Value(grandTotal),
+       notes = Value(notes),
+       createdAt = Value(createdAt);
+  static Insertable<SalesBillModel> custom({
+    Expression<int>? id,
+    Expression<int>? customerId,
+    Expression<String>? invoiceDate,
+    Expression<double>? subTotal,
+    Expression<double>? totalTax,
+    Expression<int>? paymentMethodId,
+    Expression<double>? totalDiscount,
+    Expression<double>? grandTotal,
+    Expression<String>? notes,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+    Expression<int>? createdBy,
+    Expression<int>? updatedBy,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (customerId != null) 'customer_id': customerId,
+      if (invoiceDate != null) 'invoice_date': invoiceDate,
+      if (subTotal != null) 'sub_total': subTotal,
+      if (totalTax != null) 'total_tax': totalTax,
+      if (paymentMethodId != null) 'payment_method_id': paymentMethodId,
+      if (totalDiscount != null) 'total_discount': totalDiscount,
+      if (grandTotal != null) 'grand_total': grandTotal,
+      if (notes != null) 'notes': notes,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (createdBy != null) 'created_by': createdBy,
+      if (updatedBy != null) 'updated_by': updatedBy,
+    });
+  }
+
+  SalesBillTableCompanion copyWith({
+    Value<int>? id,
+    Value<int>? customerId,
+    Value<String>? invoiceDate,
+    Value<double>? subTotal,
+    Value<double>? totalTax,
+    Value<int>? paymentMethodId,
+    Value<double>? totalDiscount,
+    Value<double>? grandTotal,
+    Value<String>? notes,
+    Value<String>? createdAt,
+    Value<String?>? updatedAt,
+    Value<String?>? deletedAt,
+    Value<int?>? createdBy,
+    Value<int?>? updatedBy,
+  }) {
+    return SalesBillTableCompanion(
+      id: id ?? this.id,
+      customerId: customerId ?? this.customerId,
+      invoiceDate: invoiceDate ?? this.invoiceDate,
+      subTotal: subTotal ?? this.subTotal,
+      totalTax: totalTax ?? this.totalTax,
+      paymentMethodId: paymentMethodId ?? this.paymentMethodId,
+      totalDiscount: totalDiscount ?? this.totalDiscount,
+      grandTotal: grandTotal ?? this.grandTotal,
+      notes: notes ?? this.notes,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<int>(id.value);
+    }
+    if (customerId.present) {
+      map['customer_id'] = Variable<int>(customerId.value);
+    }
+    if (invoiceDate.present) {
+      map['invoice_date'] = Variable<String>(invoiceDate.value);
+    }
+    if (subTotal.present) {
+      map['sub_total'] = Variable<double>(subTotal.value);
+    }
+    if (totalTax.present) {
+      map['total_tax'] = Variable<double>(totalTax.value);
+    }
+    if (paymentMethodId.present) {
+      map['payment_method_id'] = Variable<int>(paymentMethodId.value);
+    }
+    if (totalDiscount.present) {
+      map['total_discount'] = Variable<double>(totalDiscount.value);
+    }
+    if (grandTotal.present) {
+      map['grand_total'] = Variable<double>(grandTotal.value);
+    }
+    if (notes.present) {
+      map['notes'] = Variable<String>(notes.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    if (createdBy.present) {
+      map['created_by'] = Variable<int>(createdBy.value);
+    }
+    if (updatedBy.present) {
+      map['updated_by'] = Variable<int>(updatedBy.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SalesBillTableCompanion(')
+          ..write('id: $id, ')
+          ..write('customerId: $customerId, ')
+          ..write('invoiceDate: $invoiceDate, ')
+          ..write('subTotal: $subTotal, ')
+          ..write('totalTax: $totalTax, ')
+          ..write('paymentMethodId: $paymentMethodId, ')
+          ..write('totalDiscount: $totalDiscount, ')
+          ..write('grandTotal: $grandTotal, ')
+          ..write('notes: $notes, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedBy: $updatedBy')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SizeDetailTableTable extends SizeDetailTable
+    with TableInfo<$SizeDetailTableTable, SizeDetailModel> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SizeDetailTableTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _billIdMeta = const VerificationMeta('billId');
+  @override
+  late final GeneratedColumn<int> billId = GeneratedColumn<int>(
+    'bill_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdByMeta = const VerificationMeta(
+    'createdBy',
+  );
+  @override
+  late final GeneratedColumn<int> createdBy = GeneratedColumn<int>(
+    'created_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _updatedByMeta = const VerificationMeta(
+    'updatedBy',
+  );
+  @override
+  late final GeneratedColumn<int> updatedBy = GeneratedColumn<int>(
+    'updated_by',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _itemIdMeta = const VerificationMeta('itemId');
+  @override
+  late final GeneratedColumn<int> itemId = GeneratedColumn<int>(
+    'item_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sizeDetailsIdMeta = const VerificationMeta(
+    'sizeDetailsId',
+  );
+  @override
+  late final GeneratedColumn<int> sizeDetailsId = GeneratedColumn<int>(
+    'size_details_id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
+  static const VerificationMeta _sizeIdMeta = const VerificationMeta('sizeId');
+  @override
+  late final GeneratedColumn<int> sizeId = GeneratedColumn<int>(
+    'size_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<String> createdAt = GeneratedColumn<String>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<String> updatedAt = GeneratedColumn<String>(
+    'updated_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<String> deletedAt = GeneratedColumn<String>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    billId,
+    createdBy,
+    updatedBy,
+    itemId,
+    sizeDetailsId,
+    sizeId,
+    createdAt,
+    updatedAt,
+    deletedAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'size_detail_table';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SizeDetailModel> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('bill_id')) {
+      context.handle(
+        _billIdMeta,
+        billId.isAcceptableOrUnknown(data['bill_id']!, _billIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_billIdMeta);
+    }
+    if (data.containsKey('created_by')) {
+      context.handle(
+        _createdByMeta,
+        createdBy.isAcceptableOrUnknown(data['created_by']!, _createdByMeta),
+      );
+    }
+    if (data.containsKey('updated_by')) {
+      context.handle(
+        _updatedByMeta,
+        updatedBy.isAcceptableOrUnknown(data['updated_by']!, _updatedByMeta),
+      );
+    }
+    if (data.containsKey('item_id')) {
+      context.handle(
+        _itemIdMeta,
+        itemId.isAcceptableOrUnknown(data['item_id']!, _itemIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_itemIdMeta);
+    }
+    if (data.containsKey('size_details_id')) {
+      context.handle(
+        _sizeDetailsIdMeta,
+        sizeDetailsId.isAcceptableOrUnknown(
+          data['size_details_id']!,
+          _sizeDetailsIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('size_id')) {
+      context.handle(
+        _sizeIdMeta,
+        sizeId.isAcceptableOrUnknown(data['size_id']!, _sizeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sizeIdMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {sizeDetailsId};
+  @override
+  SizeDetailModel map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SizeDetailModel(
+      billId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}bill_id'],
+          )!,
+      createdBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}created_by'],
+      ),
+      updatedBy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}updated_by'],
+      ),
+      itemId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}item_id'],
+          )!,
+      sizeDetailsId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}size_details_id'],
+          )!,
+      sizeId:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.int,
+            data['${effectivePrefix}size_id'],
+          )!,
+      createdAt:
+          attachedDatabase.typeMapping.read(
+            DriftSqlType.string,
+            data['${effectivePrefix}created_at'],
+          )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}updated_at'],
+      ),
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}deleted_at'],
+      ),
+    );
+  }
+
+  @override
+  $SizeDetailTableTable createAlias(String alias) {
+    return $SizeDetailTableTable(attachedDatabase, alias);
+  }
+}
+
+class SizeDetailTableCompanion extends UpdateCompanion<SizeDetailModel> {
+  final Value<int> billId;
+  final Value<int?> createdBy;
+  final Value<int?> updatedBy;
+  final Value<int> itemId;
+  final Value<int> sizeDetailsId;
+  final Value<int> sizeId;
+  final Value<String> createdAt;
+  final Value<String?> updatedAt;
+  final Value<String?> deletedAt;
+  const SizeDetailTableCompanion({
+    this.billId = const Value.absent(),
+    this.createdBy = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    this.itemId = const Value.absent(),
+    this.sizeDetailsId = const Value.absent(),
+    this.sizeId = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+  });
+  SizeDetailTableCompanion.insert({
+    required int billId,
+    this.createdBy = const Value.absent(),
+    this.updatedBy = const Value.absent(),
+    required int itemId,
+    this.sizeDetailsId = const Value.absent(),
+    required int sizeId,
+    required String createdAt,
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+  }) : billId = Value(billId),
+       itemId = Value(itemId),
+       sizeId = Value(sizeId),
+       createdAt = Value(createdAt);
+  static Insertable<SizeDetailModel> custom({
+    Expression<int>? billId,
+    Expression<int>? createdBy,
+    Expression<int>? updatedBy,
+    Expression<int>? itemId,
+    Expression<int>? sizeDetailsId,
+    Expression<int>? sizeId,
+    Expression<String>? createdAt,
+    Expression<String>? updatedAt,
+    Expression<String>? deletedAt,
+  }) {
+    return RawValuesInsertable({
+      if (billId != null) 'bill_id': billId,
+      if (createdBy != null) 'created_by': createdBy,
+      if (updatedBy != null) 'updated_by': updatedBy,
+      if (itemId != null) 'item_id': itemId,
+      if (sizeDetailsId != null) 'size_details_id': sizeDetailsId,
+      if (sizeId != null) 'size_id': sizeId,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+    });
+  }
+
+  SizeDetailTableCompanion copyWith({
+    Value<int>? billId,
+    Value<int?>? createdBy,
+    Value<int?>? updatedBy,
+    Value<int>? itemId,
+    Value<int>? sizeDetailsId,
+    Value<int>? sizeId,
+    Value<String>? createdAt,
+    Value<String?>? updatedAt,
+    Value<String?>? deletedAt,
+  }) {
+    return SizeDetailTableCompanion(
+      billId: billId ?? this.billId,
+      createdBy: createdBy ?? this.createdBy,
+      updatedBy: updatedBy ?? this.updatedBy,
+      itemId: itemId ?? this.itemId,
+      sizeDetailsId: sizeDetailsId ?? this.sizeDetailsId,
+      sizeId: sizeId ?? this.sizeId,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (billId.present) {
+      map['bill_id'] = Variable<int>(billId.value);
+    }
+    if (createdBy.present) {
+      map['created_by'] = Variable<int>(createdBy.value);
+    }
+    if (updatedBy.present) {
+      map['updated_by'] = Variable<int>(updatedBy.value);
+    }
+    if (itemId.present) {
+      map['item_id'] = Variable<int>(itemId.value);
+    }
+    if (sizeDetailsId.present) {
+      map['size_details_id'] = Variable<int>(sizeDetailsId.value);
+    }
+    if (sizeId.present) {
+      map['size_id'] = Variable<int>(sizeId.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<String>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<String>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<String>(deletedAt.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SizeDetailTableCompanion(')
+          ..write('billId: $billId, ')
+          ..write('createdBy: $createdBy, ')
+          ..write('updatedBy: $updatedBy, ')
+          ..write('itemId: $itemId, ')
+          ..write('sizeDetailsId: $sizeDetailsId, ')
+          ..write('sizeId: $sizeId, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5540,6 +8269,21 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ItemsTypesTableTable itemsTypesTable = $ItemsTypesTableTable(
     this,
   );
+  late final $FabricCategoryTableTable fabricCategoryTable =
+      $FabricCategoryTableTable(this);
+  late final $FabricsTableTable fabricsTable = $FabricsTableTable(this);
+  late final $ModelDetailTableTable modelDetailTable = $ModelDetailTableTable(
+    this,
+  );
+  late final $PaymentMethodTableTable paymentMethodTable =
+      $PaymentMethodTableTable(this);
+  late final $SaleDetailTableTable saleDetailTable = $SaleDetailTableTable(
+    this,
+  );
+  late final $SalesBillTableTable salesBillTable = $SalesBillTableTable(this);
+  late final $SizeDetailTableTable sizeDetailTable = $SizeDetailTableTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5555,6 +8299,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     unitGuideTable,
     itemUnitTable,
     itemsTypesTable,
+    fabricCategoryTable,
+    fabricsTable,
+    modelDetailTable,
+    paymentMethodTable,
+    saleDetailTable,
+    salesBillTable,
+    sizeDetailTable,
   ];
 }
 
@@ -9355,6 +12106,2066 @@ typedef $$ItemsTypesTableTableProcessedTableManager =
       ItemsTypesModel,
       PrefetchHooks Function()
     >;
+typedef $$FabricCategoryTableTableCreateCompanionBuilder =
+    FabricCategoryTableCompanion Function({
+      Value<int> id,
+      required String name,
+      Value<String?> note,
+      required String createdAt,
+      required int createdBy,
+      Value<String?> updatedAt,
+      Value<int?> updatedBy,
+      Value<String?> deletedAt,
+      Value<bool> isDeleted,
+    });
+typedef $$FabricCategoryTableTableUpdateCompanionBuilder =
+    FabricCategoryTableCompanion Function({
+      Value<int> id,
+      Value<String> name,
+      Value<String?> note,
+      Value<String> createdAt,
+      Value<int> createdBy,
+      Value<String?> updatedAt,
+      Value<int?> updatedBy,
+      Value<String?> deletedAt,
+      Value<bool> isDeleted,
+    });
+
+class $$FabricCategoryTableTableFilterComposer
+    extends Composer<_$AppDatabase, $FabricCategoryTableTable> {
+  $$FabricCategoryTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FabricCategoryTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $FabricCategoryTableTable> {
+  $$FabricCategoryTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get note => $composableBuilder(
+    column: $table.note,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FabricCategoryTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FabricCategoryTableTable> {
+  $$FabricCategoryTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get note =>
+      $composableBuilder(column: $table.note, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get createdBy =>
+      $composableBuilder(column: $table.createdBy, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedBy =>
+      $composableBuilder(column: $table.updatedBy, builder: (column) => column);
+
+  GeneratedColumn<String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+}
+
+class $$FabricCategoryTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FabricCategoryTableTable,
+          FabricCategoryModel,
+          $$FabricCategoryTableTableFilterComposer,
+          $$FabricCategoryTableTableOrderingComposer,
+          $$FabricCategoryTableTableAnnotationComposer,
+          $$FabricCategoryTableTableCreateCompanionBuilder,
+          $$FabricCategoryTableTableUpdateCompanionBuilder,
+          (
+            FabricCategoryModel,
+            BaseReferences<
+              _$AppDatabase,
+              $FabricCategoryTableTable,
+              FabricCategoryModel
+            >,
+          ),
+          FabricCategoryModel,
+          PrefetchHooks Function()
+        > {
+  $$FabricCategoryTableTableTableManager(
+    _$AppDatabase db,
+    $FabricCategoryTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$FabricCategoryTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer:
+              () => $$FabricCategoryTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer:
+              () => $$FabricCategoryTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> note = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<int> createdBy = const Value.absent(),
+                Value<String?> updatedAt = const Value.absent(),
+                Value<int?> updatedBy = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+              }) => FabricCategoryTableCompanion(
+                id: id,
+                name: name,
+                note: note,
+                createdAt: createdAt,
+                createdBy: createdBy,
+                updatedAt: updatedAt,
+                updatedBy: updatedBy,
+                deletedAt: deletedAt,
+                isDeleted: isDeleted,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String name,
+                Value<String?> note = const Value.absent(),
+                required String createdAt,
+                required int createdBy,
+                Value<String?> updatedAt = const Value.absent(),
+                Value<int?> updatedBy = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+              }) => FabricCategoryTableCompanion.insert(
+                id: id,
+                name: name,
+                note: note,
+                createdAt: createdAt,
+                createdBy: createdBy,
+                updatedAt: updatedAt,
+                updatedBy: updatedBy,
+                deletedAt: deletedAt,
+                isDeleted: isDeleted,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FabricCategoryTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FabricCategoryTableTable,
+      FabricCategoryModel,
+      $$FabricCategoryTableTableFilterComposer,
+      $$FabricCategoryTableTableOrderingComposer,
+      $$FabricCategoryTableTableAnnotationComposer,
+      $$FabricCategoryTableTableCreateCompanionBuilder,
+      $$FabricCategoryTableTableUpdateCompanionBuilder,
+      (
+        FabricCategoryModel,
+        BaseReferences<
+          _$AppDatabase,
+          $FabricCategoryTableTable,
+          FabricCategoryModel
+        >,
+      ),
+      FabricCategoryModel,
+      PrefetchHooks Function()
+    >;
+typedef $$FabricsTableTableCreateCompanionBuilder =
+    FabricsTableCompanion Function({
+      Value<int> id,
+      required String fabricCode,
+      required String fabricName,
+      Value<Uint8List?> image,
+      required int fabricCategoryId,
+      required List<Color> colors,
+      required String createdAt,
+      required int createdBy,
+      Value<String?> updatedAt,
+      Value<int?> updatedBy,
+      Value<String?> deletedAt,
+      Value<bool> isDeleted,
+    });
+typedef $$FabricsTableTableUpdateCompanionBuilder =
+    FabricsTableCompanion Function({
+      Value<int> id,
+      Value<String> fabricCode,
+      Value<String> fabricName,
+      Value<Uint8List?> image,
+      Value<int> fabricCategoryId,
+      Value<List<Color>> colors,
+      Value<String> createdAt,
+      Value<int> createdBy,
+      Value<String?> updatedAt,
+      Value<int?> updatedBy,
+      Value<String?> deletedAt,
+      Value<bool> isDeleted,
+    });
+
+class $$FabricsTableTableFilterComposer
+    extends Composer<_$AppDatabase, $FabricsTableTable> {
+  $$FabricsTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fabricCode => $composableBuilder(
+    column: $table.fabricCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get fabricName => $composableBuilder(
+    column: $table.fabricName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<Uint8List> get image => $composableBuilder(
+    column: $table.image,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fabricCategoryId => $composableBuilder(
+    column: $table.fabricCategoryId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnWithTypeConverterFilters<List<Color>, List<Color>, String> get colors =>
+      $composableBuilder(
+        column: $table.colors,
+        builder: (column) => ColumnWithTypeConverterFilters(column),
+      );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$FabricsTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $FabricsTableTable> {
+  $$FabricsTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fabricCode => $composableBuilder(
+    column: $table.fabricCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get fabricName => $composableBuilder(
+    column: $table.fabricName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<Uint8List> get image => $composableBuilder(
+    column: $table.image,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fabricCategoryId => $composableBuilder(
+    column: $table.fabricCategoryId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get colors => $composableBuilder(
+    column: $table.colors,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<bool> get isDeleted => $composableBuilder(
+    column: $table.isDeleted,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$FabricsTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $FabricsTableTable> {
+  $$FabricsTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get fabricCode => $composableBuilder(
+    column: $table.fabricCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get fabricName => $composableBuilder(
+    column: $table.fabricName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<Uint8List> get image =>
+      $composableBuilder(column: $table.image, builder: (column) => column);
+
+  GeneratedColumn<int> get fabricCategoryId => $composableBuilder(
+    column: $table.fabricCategoryId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumnWithTypeConverter<List<Color>, String> get colors =>
+      $composableBuilder(column: $table.colors, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<int> get createdBy =>
+      $composableBuilder(column: $table.createdBy, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedBy =>
+      $composableBuilder(column: $table.updatedBy, builder: (column) => column);
+
+  GeneratedColumn<String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<bool> get isDeleted =>
+      $composableBuilder(column: $table.isDeleted, builder: (column) => column);
+}
+
+class $$FabricsTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $FabricsTableTable,
+          FabricsModel,
+          $$FabricsTableTableFilterComposer,
+          $$FabricsTableTableOrderingComposer,
+          $$FabricsTableTableAnnotationComposer,
+          $$FabricsTableTableCreateCompanionBuilder,
+          $$FabricsTableTableUpdateCompanionBuilder,
+          (
+            FabricsModel,
+            BaseReferences<_$AppDatabase, $FabricsTableTable, FabricsModel>,
+          ),
+          FabricsModel,
+          PrefetchHooks Function()
+        > {
+  $$FabricsTableTableTableManager(_$AppDatabase db, $FabricsTableTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$FabricsTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer:
+              () => $$FabricsTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer:
+              () =>
+                  $$FabricsTableTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> fabricCode = const Value.absent(),
+                Value<String> fabricName = const Value.absent(),
+                Value<Uint8List?> image = const Value.absent(),
+                Value<int> fabricCategoryId = const Value.absent(),
+                Value<List<Color>> colors = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<int> createdBy = const Value.absent(),
+                Value<String?> updatedAt = const Value.absent(),
+                Value<int?> updatedBy = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+              }) => FabricsTableCompanion(
+                id: id,
+                fabricCode: fabricCode,
+                fabricName: fabricName,
+                image: image,
+                fabricCategoryId: fabricCategoryId,
+                colors: colors,
+                createdAt: createdAt,
+                createdBy: createdBy,
+                updatedAt: updatedAt,
+                updatedBy: updatedBy,
+                deletedAt: deletedAt,
+                isDeleted: isDeleted,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String fabricCode,
+                required String fabricName,
+                Value<Uint8List?> image = const Value.absent(),
+                required int fabricCategoryId,
+                required List<Color> colors,
+                required String createdAt,
+                required int createdBy,
+                Value<String?> updatedAt = const Value.absent(),
+                Value<int?> updatedBy = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+                Value<bool> isDeleted = const Value.absent(),
+              }) => FabricsTableCompanion.insert(
+                id: id,
+                fabricCode: fabricCode,
+                fabricName: fabricName,
+                image: image,
+                fabricCategoryId: fabricCategoryId,
+                colors: colors,
+                createdAt: createdAt,
+                createdBy: createdBy,
+                updatedAt: updatedAt,
+                updatedBy: updatedBy,
+                deletedAt: deletedAt,
+                isDeleted: isDeleted,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$FabricsTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $FabricsTableTable,
+      FabricsModel,
+      $$FabricsTableTableFilterComposer,
+      $$FabricsTableTableOrderingComposer,
+      $$FabricsTableTableAnnotationComposer,
+      $$FabricsTableTableCreateCompanionBuilder,
+      $$FabricsTableTableUpdateCompanionBuilder,
+      (
+        FabricsModel,
+        BaseReferences<_$AppDatabase, $FabricsTableTable, FabricsModel>,
+      ),
+      FabricsModel,
+      PrefetchHooks Function()
+    >;
+typedef $$ModelDetailTableTableCreateCompanionBuilder =
+    ModelDetailTableCompanion Function({
+      Value<int> id,
+      required int billId,
+      required int itemId,
+      required String createdAt,
+      Value<String?> updatedAt,
+      required int modelId,
+    });
+typedef $$ModelDetailTableTableUpdateCompanionBuilder =
+    ModelDetailTableCompanion Function({
+      Value<int> id,
+      Value<int> billId,
+      Value<int> itemId,
+      Value<String> createdAt,
+      Value<String?> updatedAt,
+      Value<int> modelId,
+    });
+
+class $$ModelDetailTableTableFilterComposer
+    extends Composer<_$AppDatabase, $ModelDetailTableTable> {
+  $$ModelDetailTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get billId => $composableBuilder(
+    column: $table.billId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get modelId => $composableBuilder(
+    column: $table.modelId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$ModelDetailTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $ModelDetailTableTable> {
+  $$ModelDetailTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get billId => $composableBuilder(
+    column: $table.billId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get modelId => $composableBuilder(
+    column: $table.modelId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$ModelDetailTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $ModelDetailTableTable> {
+  $$ModelDetailTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get billId =>
+      $composableBuilder(column: $table.billId, builder: (column) => column);
+
+  GeneratedColumn<int> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get modelId =>
+      $composableBuilder(column: $table.modelId, builder: (column) => column);
+}
+
+class $$ModelDetailTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $ModelDetailTableTable,
+          ModelDetailModel,
+          $$ModelDetailTableTableFilterComposer,
+          $$ModelDetailTableTableOrderingComposer,
+          $$ModelDetailTableTableAnnotationComposer,
+          $$ModelDetailTableTableCreateCompanionBuilder,
+          $$ModelDetailTableTableUpdateCompanionBuilder,
+          (
+            ModelDetailModel,
+            BaseReferences<
+              _$AppDatabase,
+              $ModelDetailTableTable,
+              ModelDetailModel
+            >,
+          ),
+          ModelDetailModel,
+          PrefetchHooks Function()
+        > {
+  $$ModelDetailTableTableTableManager(
+    _$AppDatabase db,
+    $ModelDetailTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () =>
+                  $$ModelDetailTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer:
+              () => $$ModelDetailTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer:
+              () => $$ModelDetailTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> billId = const Value.absent(),
+                Value<int> itemId = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String?> updatedAt = const Value.absent(),
+                Value<int> modelId = const Value.absent(),
+              }) => ModelDetailTableCompanion(
+                id: id,
+                billId: billId,
+                itemId: itemId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                modelId: modelId,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int billId,
+                required int itemId,
+                required String createdAt,
+                Value<String?> updatedAt = const Value.absent(),
+                required int modelId,
+              }) => ModelDetailTableCompanion.insert(
+                id: id,
+                billId: billId,
+                itemId: itemId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                modelId: modelId,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$ModelDetailTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $ModelDetailTableTable,
+      ModelDetailModel,
+      $$ModelDetailTableTableFilterComposer,
+      $$ModelDetailTableTableOrderingComposer,
+      $$ModelDetailTableTableAnnotationComposer,
+      $$ModelDetailTableTableCreateCompanionBuilder,
+      $$ModelDetailTableTableUpdateCompanionBuilder,
+      (
+        ModelDetailModel,
+        BaseReferences<_$AppDatabase, $ModelDetailTableTable, ModelDetailModel>,
+      ),
+      ModelDetailModel,
+      PrefetchHooks Function()
+    >;
+typedef $$PaymentMethodTableTableCreateCompanionBuilder =
+    PaymentMethodTableCompanion Function({
+      Value<int> id,
+      required String methodName,
+    });
+typedef $$PaymentMethodTableTableUpdateCompanionBuilder =
+    PaymentMethodTableCompanion Function({
+      Value<int> id,
+      Value<String> methodName,
+    });
+
+class $$PaymentMethodTableTableFilterComposer
+    extends Composer<_$AppDatabase, $PaymentMethodTableTable> {
+  $$PaymentMethodTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get methodName => $composableBuilder(
+    column: $table.methodName,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$PaymentMethodTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $PaymentMethodTableTable> {
+  $$PaymentMethodTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get methodName => $composableBuilder(
+    column: $table.methodName,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PaymentMethodTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PaymentMethodTableTable> {
+  $$PaymentMethodTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get methodName => $composableBuilder(
+    column: $table.methodName,
+    builder: (column) => column,
+  );
+}
+
+class $$PaymentMethodTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PaymentMethodTableTable,
+          PaymentMethodModel,
+          $$PaymentMethodTableTableFilterComposer,
+          $$PaymentMethodTableTableOrderingComposer,
+          $$PaymentMethodTableTableAnnotationComposer,
+          $$PaymentMethodTableTableCreateCompanionBuilder,
+          $$PaymentMethodTableTableUpdateCompanionBuilder,
+          (
+            PaymentMethodModel,
+            BaseReferences<
+              _$AppDatabase,
+              $PaymentMethodTableTable,
+              PaymentMethodModel
+            >,
+          ),
+          PaymentMethodModel,
+          PrefetchHooks Function()
+        > {
+  $$PaymentMethodTableTableTableManager(
+    _$AppDatabase db,
+    $PaymentMethodTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$PaymentMethodTableTableFilterComposer(
+                $db: db,
+                $table: table,
+              ),
+          createOrderingComposer:
+              () => $$PaymentMethodTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer:
+              () => $$PaymentMethodTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> methodName = const Value.absent(),
+              }) => PaymentMethodTableCompanion(id: id, methodName: methodName),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String methodName,
+              }) => PaymentMethodTableCompanion.insert(
+                id: id,
+                methodName: methodName,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$PaymentMethodTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PaymentMethodTableTable,
+      PaymentMethodModel,
+      $$PaymentMethodTableTableFilterComposer,
+      $$PaymentMethodTableTableOrderingComposer,
+      $$PaymentMethodTableTableAnnotationComposer,
+      $$PaymentMethodTableTableCreateCompanionBuilder,
+      $$PaymentMethodTableTableUpdateCompanionBuilder,
+      (
+        PaymentMethodModel,
+        BaseReferences<
+          _$AppDatabase,
+          $PaymentMethodTableTable,
+          PaymentMethodModel
+        >,
+      ),
+      PaymentMethodModel,
+      PrefetchHooks Function()
+    >;
+typedef $$SaleDetailTableTableCreateCompanionBuilder =
+    SaleDetailTableCompanion Function({
+      Value<int> id,
+      required int billId,
+      required double qty,
+      required double unitPrice,
+      required double rowTotal,
+      required int status,
+      required String createdAt,
+      Value<String?> updatedAt,
+      Value<String?> deletedAt,
+      Value<int?> createdBy,
+      Value<int?> updatedBy,
+      required int itemId,
+    });
+typedef $$SaleDetailTableTableUpdateCompanionBuilder =
+    SaleDetailTableCompanion Function({
+      Value<int> id,
+      Value<int> billId,
+      Value<double> qty,
+      Value<double> unitPrice,
+      Value<double> rowTotal,
+      Value<int> status,
+      Value<String> createdAt,
+      Value<String?> updatedAt,
+      Value<String?> deletedAt,
+      Value<int?> createdBy,
+      Value<int?> updatedBy,
+      Value<int> itemId,
+    });
+
+class $$SaleDetailTableTableFilterComposer
+    extends Composer<_$AppDatabase, $SaleDetailTableTable> {
+  $$SaleDetailTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get billId => $composableBuilder(
+    column: $table.billId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get qty => $composableBuilder(
+    column: $table.qty,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get unitPrice => $composableBuilder(
+    column: $table.unitPrice,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get rowTotal => $composableBuilder(
+    column: $table.rowTotal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SaleDetailTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $SaleDetailTableTable> {
+  $$SaleDetailTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get billId => $composableBuilder(
+    column: $table.billId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get qty => $composableBuilder(
+    column: $table.qty,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get unitPrice => $composableBuilder(
+    column: $table.unitPrice,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get rowTotal => $composableBuilder(
+    column: $table.rowTotal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SaleDetailTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SaleDetailTableTable> {
+  $$SaleDetailTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get billId =>
+      $composableBuilder(column: $table.billId, builder: (column) => column);
+
+  GeneratedColumn<double> get qty =>
+      $composableBuilder(column: $table.qty, builder: (column) => column);
+
+  GeneratedColumn<double> get unitPrice =>
+      $composableBuilder(column: $table.unitPrice, builder: (column) => column);
+
+  GeneratedColumn<double> get rowTotal =>
+      $composableBuilder(column: $table.rowTotal, builder: (column) => column);
+
+  GeneratedColumn<int> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get createdBy =>
+      $composableBuilder(column: $table.createdBy, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedBy =>
+      $composableBuilder(column: $table.updatedBy, builder: (column) => column);
+
+  GeneratedColumn<int> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+}
+
+class $$SaleDetailTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SaleDetailTableTable,
+          SaleDetailModel,
+          $$SaleDetailTableTableFilterComposer,
+          $$SaleDetailTableTableOrderingComposer,
+          $$SaleDetailTableTableAnnotationComposer,
+          $$SaleDetailTableTableCreateCompanionBuilder,
+          $$SaleDetailTableTableUpdateCompanionBuilder,
+          (
+            SaleDetailModel,
+            BaseReferences<
+              _$AppDatabase,
+              $SaleDetailTableTable,
+              SaleDetailModel
+            >,
+          ),
+          SaleDetailModel,
+          PrefetchHooks Function()
+        > {
+  $$SaleDetailTableTableTableManager(
+    _$AppDatabase db,
+    $SaleDetailTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () =>
+                  $$SaleDetailTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer:
+              () => $$SaleDetailTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer:
+              () => $$SaleDetailTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> billId = const Value.absent(),
+                Value<double> qty = const Value.absent(),
+                Value<double> unitPrice = const Value.absent(),
+                Value<double> rowTotal = const Value.absent(),
+                Value<int> status = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String?> updatedAt = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+                Value<int?> createdBy = const Value.absent(),
+                Value<int?> updatedBy = const Value.absent(),
+                Value<int> itemId = const Value.absent(),
+              }) => SaleDetailTableCompanion(
+                id: id,
+                billId: billId,
+                qty: qty,
+                unitPrice: unitPrice,
+                rowTotal: rowTotal,
+                status: status,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+                itemId: itemId,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int billId,
+                required double qty,
+                required double unitPrice,
+                required double rowTotal,
+                required int status,
+                required String createdAt,
+                Value<String?> updatedAt = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+                Value<int?> createdBy = const Value.absent(),
+                Value<int?> updatedBy = const Value.absent(),
+                required int itemId,
+              }) => SaleDetailTableCompanion.insert(
+                id: id,
+                billId: billId,
+                qty: qty,
+                unitPrice: unitPrice,
+                rowTotal: rowTotal,
+                status: status,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+                itemId: itemId,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SaleDetailTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SaleDetailTableTable,
+      SaleDetailModel,
+      $$SaleDetailTableTableFilterComposer,
+      $$SaleDetailTableTableOrderingComposer,
+      $$SaleDetailTableTableAnnotationComposer,
+      $$SaleDetailTableTableCreateCompanionBuilder,
+      $$SaleDetailTableTableUpdateCompanionBuilder,
+      (
+        SaleDetailModel,
+        BaseReferences<_$AppDatabase, $SaleDetailTableTable, SaleDetailModel>,
+      ),
+      SaleDetailModel,
+      PrefetchHooks Function()
+    >;
+typedef $$SalesBillTableTableCreateCompanionBuilder =
+    SalesBillTableCompanion Function({
+      Value<int> id,
+      required int customerId,
+      required String invoiceDate,
+      required double subTotal,
+      required double totalTax,
+      required int paymentMethodId,
+      required double totalDiscount,
+      required double grandTotal,
+      required String notes,
+      required String createdAt,
+      Value<String?> updatedAt,
+      Value<String?> deletedAt,
+      Value<int?> createdBy,
+      Value<int?> updatedBy,
+    });
+typedef $$SalesBillTableTableUpdateCompanionBuilder =
+    SalesBillTableCompanion Function({
+      Value<int> id,
+      Value<int> customerId,
+      Value<String> invoiceDate,
+      Value<double> subTotal,
+      Value<double> totalTax,
+      Value<int> paymentMethodId,
+      Value<double> totalDiscount,
+      Value<double> grandTotal,
+      Value<String> notes,
+      Value<String> createdAt,
+      Value<String?> updatedAt,
+      Value<String?> deletedAt,
+      Value<int?> createdBy,
+      Value<int?> updatedBy,
+    });
+
+class $$SalesBillTableTableFilterComposer
+    extends Composer<_$AppDatabase, $SalesBillTableTable> {
+  $$SalesBillTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get customerId => $composableBuilder(
+    column: $table.customerId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invoiceDate => $composableBuilder(
+    column: $table.invoiceDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get subTotal => $composableBuilder(
+    column: $table.subTotal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get totalTax => $composableBuilder(
+    column: $table.totalTax,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get paymentMethodId => $composableBuilder(
+    column: $table.paymentMethodId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get totalDiscount => $composableBuilder(
+    column: $table.totalDiscount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get grandTotal => $composableBuilder(
+    column: $table.grandTotal,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SalesBillTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $SalesBillTableTable> {
+  $$SalesBillTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get customerId => $composableBuilder(
+    column: $table.customerId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invoiceDate => $composableBuilder(
+    column: $table.invoiceDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get subTotal => $composableBuilder(
+    column: $table.subTotal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get totalTax => $composableBuilder(
+    column: $table.totalTax,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get paymentMethodId => $composableBuilder(
+    column: $table.paymentMethodId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get totalDiscount => $composableBuilder(
+    column: $table.totalDiscount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get grandTotal => $composableBuilder(
+    column: $table.grandTotal,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get notes => $composableBuilder(
+    column: $table.notes,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SalesBillTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SalesBillTableTable> {
+  $$SalesBillTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<int> get customerId => $composableBuilder(
+    column: $table.customerId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get invoiceDate => $composableBuilder(
+    column: $table.invoiceDate,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get subTotal =>
+      $composableBuilder(column: $table.subTotal, builder: (column) => column);
+
+  GeneratedColumn<double> get totalTax =>
+      $composableBuilder(column: $table.totalTax, builder: (column) => column);
+
+  GeneratedColumn<int> get paymentMethodId => $composableBuilder(
+    column: $table.paymentMethodId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get totalDiscount => $composableBuilder(
+    column: $table.totalDiscount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get grandTotal => $composableBuilder(
+    column: $table.grandTotal,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get notes =>
+      $composableBuilder(column: $table.notes, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get createdBy =>
+      $composableBuilder(column: $table.createdBy, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedBy =>
+      $composableBuilder(column: $table.updatedBy, builder: (column) => column);
+}
+
+class $$SalesBillTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SalesBillTableTable,
+          SalesBillModel,
+          $$SalesBillTableTableFilterComposer,
+          $$SalesBillTableTableOrderingComposer,
+          $$SalesBillTableTableAnnotationComposer,
+          $$SalesBillTableTableCreateCompanionBuilder,
+          $$SalesBillTableTableUpdateCompanionBuilder,
+          (
+            SalesBillModel,
+            BaseReferences<_$AppDatabase, $SalesBillTableTable, SalesBillModel>,
+          ),
+          SalesBillModel,
+          PrefetchHooks Function()
+        > {
+  $$SalesBillTableTableTableManager(
+    _$AppDatabase db,
+    $SalesBillTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () => $$SalesBillTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer:
+              () =>
+                  $$SalesBillTableTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer:
+              () => $$SalesBillTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<int> customerId = const Value.absent(),
+                Value<String> invoiceDate = const Value.absent(),
+                Value<double> subTotal = const Value.absent(),
+                Value<double> totalTax = const Value.absent(),
+                Value<int> paymentMethodId = const Value.absent(),
+                Value<double> totalDiscount = const Value.absent(),
+                Value<double> grandTotal = const Value.absent(),
+                Value<String> notes = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String?> updatedAt = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+                Value<int?> createdBy = const Value.absent(),
+                Value<int?> updatedBy = const Value.absent(),
+              }) => SalesBillTableCompanion(
+                id: id,
+                customerId: customerId,
+                invoiceDate: invoiceDate,
+                subTotal: subTotal,
+                totalTax: totalTax,
+                paymentMethodId: paymentMethodId,
+                totalDiscount: totalDiscount,
+                grandTotal: grandTotal,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required int customerId,
+                required String invoiceDate,
+                required double subTotal,
+                required double totalTax,
+                required int paymentMethodId,
+                required double totalDiscount,
+                required double grandTotal,
+                required String notes,
+                required String createdAt,
+                Value<String?> updatedAt = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+                Value<int?> createdBy = const Value.absent(),
+                Value<int?> updatedBy = const Value.absent(),
+              }) => SalesBillTableCompanion.insert(
+                id: id,
+                customerId: customerId,
+                invoiceDate: invoiceDate,
+                subTotal: subTotal,
+                totalTax: totalTax,
+                paymentMethodId: paymentMethodId,
+                totalDiscount: totalDiscount,
+                grandTotal: grandTotal,
+                notes: notes,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SalesBillTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SalesBillTableTable,
+      SalesBillModel,
+      $$SalesBillTableTableFilterComposer,
+      $$SalesBillTableTableOrderingComposer,
+      $$SalesBillTableTableAnnotationComposer,
+      $$SalesBillTableTableCreateCompanionBuilder,
+      $$SalesBillTableTableUpdateCompanionBuilder,
+      (
+        SalesBillModel,
+        BaseReferences<_$AppDatabase, $SalesBillTableTable, SalesBillModel>,
+      ),
+      SalesBillModel,
+      PrefetchHooks Function()
+    >;
+typedef $$SizeDetailTableTableCreateCompanionBuilder =
+    SizeDetailTableCompanion Function({
+      required int billId,
+      Value<int?> createdBy,
+      Value<int?> updatedBy,
+      required int itemId,
+      Value<int> sizeDetailsId,
+      required int sizeId,
+      required String createdAt,
+      Value<String?> updatedAt,
+      Value<String?> deletedAt,
+    });
+typedef $$SizeDetailTableTableUpdateCompanionBuilder =
+    SizeDetailTableCompanion Function({
+      Value<int> billId,
+      Value<int?> createdBy,
+      Value<int?> updatedBy,
+      Value<int> itemId,
+      Value<int> sizeDetailsId,
+      Value<int> sizeId,
+      Value<String> createdAt,
+      Value<String?> updatedAt,
+      Value<String?> deletedAt,
+    });
+
+class $$SizeDetailTableTableFilterComposer
+    extends Composer<_$AppDatabase, $SizeDetailTableTable> {
+  $$SizeDetailTableTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<int> get billId => $composableBuilder(
+    column: $table.billId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sizeDetailsId => $composableBuilder(
+    column: $table.sizeDetailsId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sizeId => $composableBuilder(
+    column: $table.sizeId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$SizeDetailTableTableOrderingComposer
+    extends Composer<_$AppDatabase, $SizeDetailTableTable> {
+  $$SizeDetailTableTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<int> get billId => $composableBuilder(
+    column: $table.billId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get createdBy => $composableBuilder(
+    column: $table.createdBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get updatedBy => $composableBuilder(
+    column: $table.updatedBy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get itemId => $composableBuilder(
+    column: $table.itemId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sizeDetailsId => $composableBuilder(
+    column: $table.sizeDetailsId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sizeId => $composableBuilder(
+    column: $table.sizeId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$SizeDetailTableTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SizeDetailTableTable> {
+  $$SizeDetailTableTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<int> get billId =>
+      $composableBuilder(column: $table.billId, builder: (column) => column);
+
+  GeneratedColumn<int> get createdBy =>
+      $composableBuilder(column: $table.createdBy, builder: (column) => column);
+
+  GeneratedColumn<int> get updatedBy =>
+      $composableBuilder(column: $table.updatedBy, builder: (column) => column);
+
+  GeneratedColumn<int> get itemId =>
+      $composableBuilder(column: $table.itemId, builder: (column) => column);
+
+  GeneratedColumn<int> get sizeDetailsId => $composableBuilder(
+    column: $table.sizeDetailsId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get sizeId =>
+      $composableBuilder(column: $table.sizeId, builder: (column) => column);
+
+  GeneratedColumn<String> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+}
+
+class $$SizeDetailTableTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SizeDetailTableTable,
+          SizeDetailModel,
+          $$SizeDetailTableTableFilterComposer,
+          $$SizeDetailTableTableOrderingComposer,
+          $$SizeDetailTableTableAnnotationComposer,
+          $$SizeDetailTableTableCreateCompanionBuilder,
+          $$SizeDetailTableTableUpdateCompanionBuilder,
+          (
+            SizeDetailModel,
+            BaseReferences<
+              _$AppDatabase,
+              $SizeDetailTableTable,
+              SizeDetailModel
+            >,
+          ),
+          SizeDetailModel,
+          PrefetchHooks Function()
+        > {
+  $$SizeDetailTableTableTableManager(
+    _$AppDatabase db,
+    $SizeDetailTableTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer:
+              () =>
+                  $$SizeDetailTableTableFilterComposer($db: db, $table: table),
+          createOrderingComposer:
+              () => $$SizeDetailTableTableOrderingComposer(
+                $db: db,
+                $table: table,
+              ),
+          createComputedFieldComposer:
+              () => $$SizeDetailTableTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> billId = const Value.absent(),
+                Value<int?> createdBy = const Value.absent(),
+                Value<int?> updatedBy = const Value.absent(),
+                Value<int> itemId = const Value.absent(),
+                Value<int> sizeDetailsId = const Value.absent(),
+                Value<int> sizeId = const Value.absent(),
+                Value<String> createdAt = const Value.absent(),
+                Value<String?> updatedAt = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+              }) => SizeDetailTableCompanion(
+                billId: billId,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+                itemId: itemId,
+                sizeDetailsId: sizeDetailsId,
+                sizeId: sizeId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+              ),
+          createCompanionCallback:
+              ({
+                required int billId,
+                Value<int?> createdBy = const Value.absent(),
+                Value<int?> updatedBy = const Value.absent(),
+                required int itemId,
+                Value<int> sizeDetailsId = const Value.absent(),
+                required int sizeId,
+                required String createdAt,
+                Value<String?> updatedAt = const Value.absent(),
+                Value<String?> deletedAt = const Value.absent(),
+              }) => SizeDetailTableCompanion.insert(
+                billId: billId,
+                createdBy: createdBy,
+                updatedBy: updatedBy,
+                itemId: itemId,
+                sizeDetailsId: sizeDetailsId,
+                sizeId: sizeId,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+              ),
+          withReferenceMapper:
+              (p0) =>
+                  p0
+                      .map(
+                        (e) => (
+                          e.readTable(table),
+                          BaseReferences(db, table, e),
+                        ),
+                      )
+                      .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$SizeDetailTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SizeDetailTableTable,
+      SizeDetailModel,
+      $$SizeDetailTableTableFilterComposer,
+      $$SizeDetailTableTableOrderingComposer,
+      $$SizeDetailTableTableAnnotationComposer,
+      $$SizeDetailTableTableCreateCompanionBuilder,
+      $$SizeDetailTableTableUpdateCompanionBuilder,
+      (
+        SizeDetailModel,
+        BaseReferences<_$AppDatabase, $SizeDetailTableTable, SizeDetailModel>,
+      ),
+      SizeDetailModel,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9379,4 +14190,18 @@ class $AppDatabaseManager {
       $$ItemUnitTableTableTableManager(_db, _db.itemUnitTable);
   $$ItemsTypesTableTableTableManager get itemsTypesTable =>
       $$ItemsTypesTableTableTableManager(_db, _db.itemsTypesTable);
+  $$FabricCategoryTableTableTableManager get fabricCategoryTable =>
+      $$FabricCategoryTableTableTableManager(_db, _db.fabricCategoryTable);
+  $$FabricsTableTableTableManager get fabricsTable =>
+      $$FabricsTableTableTableManager(_db, _db.fabricsTable);
+  $$ModelDetailTableTableTableManager get modelDetailTable =>
+      $$ModelDetailTableTableTableManager(_db, _db.modelDetailTable);
+  $$PaymentMethodTableTableTableManager get paymentMethodTable =>
+      $$PaymentMethodTableTableTableManager(_db, _db.paymentMethodTable);
+  $$SaleDetailTableTableTableManager get saleDetailTable =>
+      $$SaleDetailTableTableTableManager(_db, _db.saleDetailTable);
+  $$SalesBillTableTableTableManager get salesBillTable =>
+      $$SalesBillTableTableTableManager(_db, _db.salesBillTable);
+  $$SizeDetailTableTableTableManager get sizeDetailTable =>
+      $$SizeDetailTableTableTableManager(_db, _db.sizeDetailTable);
 }

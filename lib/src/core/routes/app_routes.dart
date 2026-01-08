@@ -16,6 +16,13 @@ class AppRoutes {
 
   static const String itemGroupsPage = '/itemGroupsPage';
   static const String itemsPage = '/itemsPage';
+  static const String itemDetailsPage = '/itemDetailsPage';
+
+  static const String salePage = '/salePage';
+  static const String categorySelectionPage = '/categorySelectionPage';
+
+  static const String fabricCategoriesPage = '/fabricCategoriesPage';
+  static const String fabricsPage = '/fabricsPage';
 
   // static const String register = '/register';
   // static const String home = '/home';

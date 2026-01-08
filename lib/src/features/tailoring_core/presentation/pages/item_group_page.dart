@@ -3,6 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:get/get.dart';
 import 'package:tailoring/src/core/constants/asset_constants.dart';
 import 'package:tailoring/src/core/constants/constants.dart';
+import 'package:tailoring/src/core/enums/item_group_type.dart';
 import 'package:tailoring/src/core/extensions/context_extensions.dart';
 import 'package:tailoring/src/core/extensions/style_context.dart';
 import 'package:tailoring/src/core/utils/direction_utils.dart';
@@ -74,7 +75,8 @@ class ItemGroupsPage extends StatelessWidget {
 class _SimpleItemGroupItem extends StatelessWidget {
   final ItemGroupEntity itemGroup;
 
-  const _SimpleItemGroupItem({required this.itemGroup});
+  _SimpleItemGroupItem({required this.itemGroup});
+  final controller = Get.find<ItemGroupController>();
 
   void _openEditItemGroup() {
     Get.bottomSheet(
@@ -84,8 +86,6 @@ class _SimpleItemGroupItem extends StatelessWidget {
   }
 
   void _deleteItemGroup() {
-    final controller = Get.find<ItemGroupController>();
-
     MessageServiceProvider.deleteDialog(
       message: "هل أنت متأكد من حذف ${itemGroup.name}؟",
       onConfirm: () {
@@ -97,6 +97,9 @@ class _SimpleItemGroupItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isMain = ItemGroupTypeUtils.toBool(
+      ItemGroupTypeUtils.fromCode(itemGroup.type ?? 0),
+    );
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
@@ -105,25 +108,28 @@ class _SimpleItemGroupItem extends StatelessWidget {
             flex: 2,
             child: Text(itemGroup.name, style: context.bodyMedium),
           ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-            child: Row(
-              children: [
-                CustomIconWidget(
-                  icon: FontAwesomeIcons.folderTree,
-                  size: 12,
-                  color: context.primaryColor,
+          !isMain
+              ? Container(
+                padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                child: Row(
+                  children: [
+                    CustomIconWidget(
+                      icon: FontAwesomeIcons.folderTree,
+                      size: 12,
+                      color: context.primaryColor,
+                    ),
+                    const SizedBox(width: 4),
+                    Text(
+                      controller.findById(itemGroup.parent ?? 0).name,
+                      style: context.bodySmall?.copyWith(
+                        color: context.primaryColor,
+                      ),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 4),
-                Text(
-                  "مجموعة",
-                  style: context.bodySmall?.copyWith(
-                    color: context.primaryColor,
-                  ),
-                ),
-              ],
-            ),
-          ),
+              )
+              : const SizedBox(),
+
           Expanded(
             flex: 1,
             child: Row(

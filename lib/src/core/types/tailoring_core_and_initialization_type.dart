@@ -26,6 +26,21 @@ class TailoringCoreAndInitializationTypes {
   static List<TailoringCoreAndInitializationType> items = [
     TailoringCoreAndInitializationType(
       id: 1,
+      title: 'تصنيفات الأقمشة',
+      color: AppColorsLight.primary,
+      icon: FontAwesomeIcons.layerGroup,
+      onTap: () => Get.toNamed(AppRoutes.fabricCategoriesPage),
+    ),
+
+    TailoringCoreAndInitializationType(
+      id: 2,
+      title: 'الأقمشة',
+      color: AppColorsLight.primary,
+      icon: FontAwesomeIcons.fastBackward,
+      onTap: () => Get.toNamed(AppRoutes.fabricsPage),
+    ),
+    TailoringCoreAndInitializationType(
+      id: 3,
       title: 'الوحدات',
       color: AppColorsLight.primary,
       icon: FontAwesomeIcons.boxesStacked,
@@ -33,55 +48,55 @@ class TailoringCoreAndInitializationTypes {
     ),
 
     TailoringCoreAndInitializationType(
-      id: 2,
+      id: 4,
       title: 'المجموعات',
       color: AppColorsLight.primary,
       icon: FontAwesomeIcons.layerGroup,
       onTap: () => Get.toNamed(AppRoutes.itemGroupsPage),
     ),
-    TailoringCoreAndInitializationType(
-      id: 2,
-      title: 'دليل الإصناف',
-      color: AppColorsLight.primary,
-      icon: FontAwesomeIcons.layerGroup,
-      onTap: () => Get.toNamed(AppRoutes.itemsPage),
-    ),
 
     TailoringCoreAndInitializationType(
-      id: 3,
+      id: 5,
+      title: 'دليل الإصناف',
+      color: AppColorsLight.primary,
+      icon: FontAwesomeIcons.pushed,
+      onTap: () => Get.toNamed(AppRoutes.itemsPage),
+    ),
+    TailoringCoreAndInitializationType(
+      id: 6,
       title: 'تصنيف الموديلات',
       color: AppColorsLight.primary,
       icon: FontAwesomeIcons.folderTree,
       onTap: () => Get.toNamed(AppRoutes.modelsCategoriesPage),
     ),
     TailoringCoreAndInitializationType(
-      id: 4,
+      id: 7,
       title: 'الموديلات',
       color: AppColorsLight.primary,
       icon: FontAwesomeIcons.shirt,
       onTap: () => Get.toNamed(AppRoutes.modelsPage),
     ),
     TailoringCoreAndInitializationType(
-      id: 5,
+      id: 8,
       title: 'القياسات',
       color: AppColorsLight.primary,
       icon: FontAwesomeIcons.rulerCombined,
       onTap: () => Get.toNamed(AppRoutes.sizeGuidePage),
     ),
     TailoringCoreAndInitializationType(
-      id: 6,
+      id: 9,
       title: 'الخيارات الفرعية',
       color: AppColorsLight.primary,
       icon: FontAwesomeIcons.layerGroup,
       onTap: () => Get.toNamed(AppRoutes.sewingOptionsPage),
     ),
-    TailoringCoreAndInitializationType(
-      id: 7,
-      title: 'الثياب',
-      color: AppColorsLight.primary,
-      icon: FontAwesomeIcons.tshirt,
-      onTap: () => Get.toNamed(AppRoutes.clothingTypesPage),
-    ),
+    // TailoringCoreAndInitializationType(
+    //   id: 7,
+    //   title: 'الثياب',
+    //   color: AppColorsLight.primary,
+    //   icon: FontAwesomeIcons.tshirt,
+    //   onTap: () => Get.toNamed(AppRoutes.clothingTypesPage),
+    // ),
   ];
 }
 // import 'package:flutter/material.dart';

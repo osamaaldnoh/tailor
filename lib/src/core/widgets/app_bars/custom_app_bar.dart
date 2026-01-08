@@ -18,6 +18,8 @@ AppBar customAppBarWidget({
 
   return AppBar(
     backgroundColor: bgColor,
+    scrolledUnderElevation: 0,
+    surfaceTintColor: Colors.transparent,
     title: CustomTextWidget(text: title, textAlign: TextAlign.center),
     leading: isRTL ? CircleBackBtnWidget(context: context) : leading,
     actions: [
