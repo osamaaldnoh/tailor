@@ -44,20 +44,20 @@ class SaleDetailModel extends SaleDetailEntity {
     );
   }
 
-  SaleDetailTableCompanion toCompanion() {
-    return SaleDetailTableCompanion(
-      id: id == null ? const Value.absent() : Value(id!),
-      billId: Value(billId),
-      qty: Value(qty),
-      unitPrice: Value(unitPrice),
-      rowTotal: Value(rowTotal),
-      status: Value(status),
-      createdAt: Value(createdAt),
-      updatedAt: Value(updatedAt),
-      deletedAt: Value(deletedAt),
-      createdBy: Value(createdBy),
-      updatedBy: Value(updatedBy),
-      itemId: Value(itemId),
-    );
-  }
+  // SaleDetailTableCompanion toCompanion() {
+  //   return SaleDetailTableCompanion(
+  //     id: id == null ? const Value.absent() : Value(id!),
+  //     billId: Value(billId),
+  //     qty: Value(qty),
+  //     unitPrice: Value(unitPrice),
+  //     rowTotal: Value(rowTotal),
+  //     status: Value(status),
+  //     createdAt: Value(createdAt),
+  //     updatedAt: Value(updatedAt),
+  //     deletedAt: Value(deletedAt),
+  //     createdBy: Value(createdBy),
+  //     updatedBy: Value(updatedBy),
+  //     itemId: Value(itemId),
+  //   );
+  // }
 }

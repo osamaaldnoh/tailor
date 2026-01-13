@@ -38,18 +38,18 @@ class SizeDetailModel extends SizeDetailEntity {
     );
   }
 
-  SizeDetailTableCompanion toCompanion() {
-    return SizeDetailTableCompanion(
-      billId: Value(billId),
-      createdBy: Value(createdBy),
-      updatedBy: Value(updatedBy),
-      itemId: Value(itemId),
-      sizeDetailsId:
-          sizeDetailsId == null ? const Value.absent() : Value(sizeDetailsId!),
-      sizeId: Value(sizeId),
-      createdAt: Value(createdAt),
-      updatedAt: Value(updatedAt),
-      deletedAt: Value(deletedAt),
-    );
-  }
+  // SizeDetailTableCompanion toCompanion() {
+  //   return SizeDetailTableCompanion(
+  //     billId: Value(billId),
+  //     createdBy: Value(createdBy),
+  //     updatedBy: Value(updatedBy),
+  //     itemId: Value(itemId),
+  //     sizeDetailsId:
+  //         sizeDetailsId == null ? const Value.absent() : Value(sizeDetailsId!),
+  //     sizeId: Value(sizeId),
+  //     createdAt: Value(createdAt),
+  //     updatedAt: Value(updatedAt),
+  //     deletedAt: Value(deletedAt),
+  //   );
+  // }
 }

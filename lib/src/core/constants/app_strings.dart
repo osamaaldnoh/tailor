@@ -61,3 +61,8 @@ class AppStrings {
   static const String tryAgain = 'Please try again';
   static const String connectionRestored = 'Connection restored';
 }
+
+class AppKeys {
+  static const String appInitialized = 'app_initialized';
+  static const int fabricsId = 13;
+}

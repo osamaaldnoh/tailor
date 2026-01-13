@@ -1,5 +1,6 @@
 // ItemController
 import 'package:get/get.dart';
+import 'package:tailoring/src/core/constants/app_strings.dart';
 import 'package:tailoring/src/core/enums/status.dart';
 import 'package:tailoring/src/core/usecases/no_params.dart';
 import 'package:tailoring/src/core/widgets/dialogs/app_massege.dart';
@@ -27,6 +28,8 @@ class ItemController extends GetxController {
        _fetchItemCodeUsecases = fetchItemCodeUsecases;
 
   List<ItemEntity> items = [];
+  List<ItemEntity> get fabrics =>
+      items.where((item) => item.type == AppKeys.fabricsId).toList();
   bool isLoading = false;
 
   @override
@@ -137,10 +140,27 @@ class ItemController extends GetxController {
     );
   }
 
+  List<ItemEntity> findItemsByType(int type) {
+    return items.where((item) => item.type == type).toList();
+  }
+
   ItemEntity findByName(String name) {
     return items.firstWhere(
       (item) => item.name == name,
       orElse: () => ItemEntity.empty(),
     );
+  }
+
+  var expandedStates = <int, bool>{}.obs;
+
+  // تبديل حالة التوسيع لوحدة محددة
+  void toggleUnitExpansion(int unitId) {
+    expandedStates[unitId] = !(expandedStates[unitId] ?? false);
+    update();
+  }
+
+  // التحقق إذا كانت الوحدة موسعة
+  bool isUnitExpanded(int unitId) {
+    return expandedStates[unitId] ?? false;
   }
 }

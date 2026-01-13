@@ -22,8 +22,11 @@ class ItemTypeController extends GetxController {
        _updateItemTypeUseCase = updateItemTypeUseCase,
        _deleteItemTypeUseCase = deleteItemTypeUseCase;
 
-  List<ItemsTypesEntity> itemTypes = [];
+  final RxList<ItemsTypesEntity> itemTypes = <ItemsTypesEntity>[].obs;
   bool isLoading = false;
+
+  RxList<String> get typeNames =>
+      itemTypes.map((type) => type.typyName).toList().obs;
 
   @override
   void onReady() {
@@ -45,7 +48,7 @@ class ItemTypeController extends GetxController {
         );
       },
       (data) {
-        itemTypes = data;
+        itemTypes.assignAll(data);
       },
     );
 
@@ -106,6 +109,13 @@ class ItemTypeController extends GetxController {
       (_) {
         fetchItemTypes();
       },
+    );
+  }
+
+  ItemsTypesEntity findByName(String name) {
+    return itemTypes.firstWhere(
+      (item) => item.typyName.trim().toLowerCase() == name.trim().toLowerCase(),
+      orElse: () => ItemsTypesEntity.empty(),
     );
   }
 }

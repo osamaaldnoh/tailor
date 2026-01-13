@@ -15,16 +15,22 @@ import 'package:tailoring/src/core/services/db/table/item_table.dart';
 import 'package:tailoring/src/core/services/db/table/item_unit_table.dart';
 import 'package:tailoring/src/core/services/db/table/items_types_table.dart';
 import 'package:tailoring/src/core/services/db/table/model_category_table.dart';
-import 'package:tailoring/src/core/services/db/table/model_detail_table.dart';
+import 'package:tailoring/src/core/services/db/table/order_model_table.dart';
 import 'package:tailoring/src/core/services/db/table/model_table.dart';
+import 'package:tailoring/src/core/services/db/table/order_option_table.dart';
 import 'package:tailoring/src/core/services/db/table/payment_method_table.dart';
-import 'package:tailoring/src/core/services/db/table/sale_detail_table.dart';
-import 'package:tailoring/src/core/services/db/table/sales_bill_table.dart';
+import 'package:tailoring/src/core/services/db/table/order_detail_table.dart';
+import 'package:tailoring/src/core/services/db/table/order_bill_table.dart';
 import 'package:tailoring/src/core/services/db/table/sewing_option_table.dart';
-import 'package:tailoring/src/core/services/db/table/size_detail_table.dart';
+import 'package:tailoring/src/core/services/db/table/order_size_table.dart';
 import 'package:tailoring/src/core/services/db/table/size_guide_table.dart';
 import 'package:tailoring/src/core/services/db/table/unit_guide_table.dart';
 import 'package:tailoring/src/core/utils/color_converter.dart';
+import 'package:tailoring/src/features/orders/data/models/order_bill_model.dart';
+import 'package:tailoring/src/features/orders/data/models/order_detail_model.dart';
+import 'package:tailoring/src/features/orders/data/models/order_model_model.dart';
+import 'package:tailoring/src/features/orders/data/models/order_option_model.dart';
+import 'package:tailoring/src/features/orders/data/models/order_size_model.dart';
 import 'package:tailoring/src/features/sale/data/models/model_detail_model.dart';
 import 'package:tailoring/src/features/sale/data/models/payment_method_model.dart';
 import 'package:tailoring/src/features/sale/data/models/sale_detail_model.dart';
@@ -59,11 +65,12 @@ part 'app_db.g.dart';
     ItemsTypesTable,
     FabricCategoryTable,
     FabricsTable,
-    ModelDetailTable,
+    OrderBillTable,
+    OrderDetailTable,
+    OrderModelTable,
+    OrderOptionTable,
+    OrderSizeTable,
     PaymentMethodTable,
-    SaleDetailTable,
-    SalesBillTable,
-    SizeDetailTable,
   ],
 )
 class AppDatabase extends _$AppDatabase {

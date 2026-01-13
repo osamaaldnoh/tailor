@@ -2,15 +2,19 @@ library route_pages;
 
 import 'package:tailoring/src/core/routes/app_routes.dart';
 import 'package:get/get.dart';
+import 'package:tailoring/src/features/app_initialization/presentation/getX/app_initialization_binding.dart';
+import 'package:tailoring/src/features/app_initialization/presentation/pages/app_initialization_page.dart';
 import 'package:tailoring/src/features/main/presentation/getX/bottomnav_binding.dart';
 import 'package:tailoring/src/features/main/presentation/pages/bottom_nav_bar_page.dart';
-import 'package:tailoring/src/features/sale/presentation/getX/sale_binding.dart';
-import 'package:tailoring/src/features/sale/presentation/pages/category_selection_page.dart';
-import 'package:tailoring/src/features/sale/presentation/pages/pages.dart';
+import 'package:tailoring/src/features/orders/presentation/pages/pages.dart';
+import 'package:tailoring/src/features/orders/presentation/getX/order_binding.dart';
+import 'package:tailoring/src/features/orders/presentation/pages/category_selection_page.dart';
+import 'package:tailoring/src/features/orders/presentation/pages/pages.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/clothing_types/clothing_types_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/fabrics/fabric_category_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/fabrics/fabrics_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/item_group/item_group_binding.dart';
+import 'package:tailoring/src/features/tailoring_core/presentation/getX/item_type/item_type_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/item_unit/item_unit_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/items/item_binding.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/models/models_binding.dart';
@@ -33,6 +37,11 @@ import 'package:tailoring/src/features/tailoring_core/presentation/pages/unit_gu
 
 class AppPages {
   static final routes = [
+    GetPage(
+      name: AppRoutes.initial,
+      page: () => AppInitializationPage(),
+      binding: AppInitializationBinding(),
+    ),
     GetPage(
       name: AppRoutes.bottomNavBar,
       page: () => BottomNavBarPage(),
@@ -81,6 +90,7 @@ class AppPages {
       name: AppRoutes.itemsPage,
       page: () => ItemsPage(),
       bindings: [
+        ItemTypeBinding(),
         ItemGroupBinding(),
         UnitGuidesBinding(),
         ItemUnitBinding(),
@@ -88,14 +98,15 @@ class AppPages {
       ],
     ),
     GetPage(name: AppRoutes.itemDetailsPage, page: () => ItemDetailsPage()),
-    GetPage(name: AppRoutes.salePage, page: () => SalePage()),
+    GetPage(name: AppRoutes.orderPage, page: () => OrderPage()),
 
     GetPage(
       name: AppRoutes.categorySelectionPage,
       page: () => CategorySelectionPage(),
       bindings: [
+        ItemBinding(),
         ModelCategoriesBinding(), ModelsBinding(),
-        //  SaleBinding()
+        //  ordersBinding()
       ],
     ),
 

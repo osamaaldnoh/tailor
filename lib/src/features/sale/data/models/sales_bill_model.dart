@@ -48,22 +48,22 @@ class SalesBillModel extends SalesBillEntity {
     );
   }
 
-  SalesBillTableCompanion toCompanion() {
-    return SalesBillTableCompanion(
-      id: id == null ? const Value.absent() : Value(id!),
-      customerId: Value(customerId),
-      invoiceDate: Value(invoiceDate),
-      subTotal: Value(subTotal),
-      totalTax: Value(totalTax),
-      paymentMethodId: Value(paymentMethodId),
-      totalDiscount: Value(totalDiscount),
-      grandTotal: Value(grandTotal),
-      notes: Value(notes ?? ""),
-      createdAt: Value(createdAt),
-      updatedAt: Value(updatedAt),
-      deletedAt: Value(deletedAt),
-      createdBy: Value(createdBy),
-      updatedBy: Value(updatedBy),
-    );
-  }
+  // SalesBillTableCompanion toCompanion() {
+  //   return SalesBillTableCompanion(
+  //     id: id == null ? const Value.absent() : Value(id!),
+  //     customerId: Value(customerId),
+  //     invoiceDate: Value(invoiceDate),
+  //     subTotal: Value(subTotal),
+  //     totalTax: Value(totalTax),
+  //     paymentMethodId: Value(paymentMethodId),
+  //     totalDiscount: Value(totalDiscount),
+  //     grandTotal: Value(grandTotal),
+  //     notes: Value(notes ?? ""),
+  //     createdAt: Value(createdAt),
+  //     updatedAt: Value(updatedAt),
+  //     deletedAt: Value(deletedAt),
+  //     createdBy: Value(createdBy),
+  //     updatedBy: Value(updatedBy),
+  //   );
+  // }
 }

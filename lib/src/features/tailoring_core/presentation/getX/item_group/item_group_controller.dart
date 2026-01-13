@@ -25,6 +25,12 @@ class ItemGroupController extends GetxController {
   List<ItemGroupEntity> itemGroups = [];
   bool isLoading = false;
 
+  List<String> get groupNames =>
+      itemGroups
+          .where((group) => group.status == true)
+          .map((group) => group.name)
+          .toList();
+
   @override
   void onReady() {
     fetchItemGroups();

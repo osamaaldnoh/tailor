@@ -51,14 +51,15 @@ class MeasurementsController extends GetxController {
   }
 }
 
-class MeasurementsScreen extends StatefulWidget {
-  const MeasurementsScreen({super.key});
+class CustomerMeasurementWidget extends StatefulWidget {
+  const CustomerMeasurementWidget({super.key});
 
   @override
-  State<MeasurementsScreen> createState() => _MeasurementsScreenState();
+  State<CustomerMeasurementWidget> createState() =>
+      _CustomerMeasurementWidgetState();
 }
 
-class _MeasurementsScreenState extends State<MeasurementsScreen> {
+class _CustomerMeasurementWidgetState extends State<CustomerMeasurementWidget> {
   final MeasurementsController controller = MeasurementsController();
 
   @override

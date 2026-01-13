@@ -32,14 +32,14 @@ class ModelDetailModel extends ModelDetailEntity {
     );
   }
 
-  ModelDetailTableCompanion toCompanion() {
-    return ModelDetailTableCompanion(
-      id: id == null ? const Value.absent() : Value(id!),
-      billId: Value(billId),
-      itemId: Value(itemId),
-      createdAt: Value(createdAt),
-      updatedAt: Value(updatedAt),
-      modelId: Value(modelId),
-    );
-  }
+  // ModelDetailTableCompanion toCompanion() {
+  //   return ModelDetailTableCompanion(
+  //     id: id == null ? const Value.absent() : Value(id!),
+  //     billId: Value(billId),
+  //     itemId: Value(itemId),
+  //     createdAt: Value(createdAt),
+  //     updatedAt: Value(updatedAt),
+  //     modelId: Value(modelId),
+  //   );
+  // }
 }

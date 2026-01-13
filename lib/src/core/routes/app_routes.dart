@@ -18,7 +18,7 @@ class AppRoutes {
   static const String itemsPage = '/itemsPage';
   static const String itemDetailsPage = '/itemDetailsPage';
 
-  static const String salePage = '/salePage';
+  static const String orderPage = '/orderPage';
   static const String categorySelectionPage = '/categorySelectionPage';
 
   static const String fabricCategoriesPage = '/fabricCategoriesPage';

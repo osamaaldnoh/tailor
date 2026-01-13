@@ -49,10 +49,8 @@ class ItemsLocalDataSourceImpl implements ItemsLocalDataSource {
         nextItemCode = maxCode + 1;
       }
 
-      print("Next Item Code: $nextItemCode");
       return nextItemCode;
     } catch (e) {
-      print("Error in fetchItemCode: ${e.toString()}");
       throw LocalDBException(e.toString());
     }
   }

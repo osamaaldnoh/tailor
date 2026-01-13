@@ -25,6 +25,7 @@ dependencies:
   json_serializable: ^6.7.1  
   dartz: ^0.10.1
   font_awesome_flutter: ^10.9.1
+  shared_preferences: ^2.2.2
   get_storage: ^2.1.1
   lottie: ^2.6.0  
   image_picker: ^1.1.2
