@@ -244,7 +244,7 @@ class _AddItemWithUnitsWidgetState extends State<AddItemWithUnitsWidget> {
         );
         return false;
       }
-      if (unit.wholeSaleprice <= 0) {
+      if (unit.wholeordersprice <= 0) {
         MessageServiceProvider.snackBar(
           toastType: ToastType.error,
           message: 'يرجى إدخال سعر الجملة للوحدة ${i + 1}',
@@ -887,10 +887,12 @@ class _AddItemWithUnitsWidgetState extends State<AddItemWithUnitsWidget> {
                 Row(
                   children: [
                     Icon(
-                      unit.unitSale == true ? Icons.check_circle : Icons.cancel,
+                      unit.unitorders == true
+                          ? Icons.check_circle
+                          : Icons.cancel,
                       size: 16,
                       color:
-                          unit.unitSale == true
+                          unit.unitorders == true
                               ? context.successColor
                               : context.errorColor,
                     ),
@@ -970,7 +972,7 @@ class _AddItemWithUnitsWidgetState extends State<AddItemWithUnitsWidget> {
       case 1:
         return unit.retailPrice;
       case 2:
-        return unit.wholeSaleprice;
+        return unit.wholeordersprice;
       case 3:
         return unit.spacialPrice ?? 0;
       default:
@@ -992,7 +994,7 @@ class _AddItemWithUnitsWidgetState extends State<AddItemWithUnitsWidget> {
         updatedUnit = unit.copyWith(retailPrice: intValue);
         break;
       case 2:
-        updatedUnit = unit.copyWith(wholeSaleprice: intValue);
+        updatedUnit = unit.copyWith(wholeordersprice: intValue);
         break;
       case 3:
         updatedUnit = unit.copyWith(spacialPrice: intValue);

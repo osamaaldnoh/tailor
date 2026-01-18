@@ -109,6 +109,20 @@ class UnitGuidesController extends GetxController {
       },
     );
   }
+
+  UnitGuideEntity findById(int id) {
+    return unitGuides.firstWhere(
+      (guide) => guide.id == id,
+      orElse: () => UnitGuideEntity.empty(),
+    );
+  }
+
+  UnitGuideEntity findByName(String name) {
+    return unitGuides.firstWhere(
+      (guide) => guide.unitName == name,
+      orElse: () => UnitGuideEntity.empty(),
+    );
+  }
 }
 
 // import 'package:get/get.dart';

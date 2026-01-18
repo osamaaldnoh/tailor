@@ -4,18 +4,18 @@ import 'package:get/get.dart';
 import 'package:tailoring/src/core/extensions/context_extensions.dart';
 import 'package:tailoring/src/core/widgets/custom_icon_widget.dart';
 import 'package:tailoring/src/core/widgets/divider_widget.dart';
-import 'package:tailoring/src/features/sale/presentation/getX/sale_controller.dart';
+import 'package:tailoring/src/features/orders/presentation/getX/order_controller.dart';
 import 'package:tailoring/src/features/tailoring_core/domain/entities/model_category_entity.dart';
 import 'package:tailoring/src/features/tailoring_core/domain/entities/model_entity.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/getX/models/models_controller.dart';
 
-class BuildModelsSelectionWidget extends StatelessWidget {
-  BuildModelsSelectionWidget({super.key});
+class ModelSelectionWidget extends StatelessWidget {
+  ModelSelectionWidget({super.key});
   final ModelsController __modelsCtrl = Get.find<ModelsController>();
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CategorySelectionController>(
+    return GetBuilder<OrderController>(
       builder: (ctrl) {
         return ListView.builder(
           // padding: const EdgeInsets.only(bottom: 80),
@@ -85,7 +85,7 @@ class BuildModelCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CategorySelectionController>(
+    return GetBuilder<OrderController>(
       builder: (ctrl) {
         final isSelected = ctrl.modelSelections[category.id] == model.id;
 

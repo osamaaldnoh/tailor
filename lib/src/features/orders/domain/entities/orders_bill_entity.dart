@@ -1,92 +1,126 @@
-import 'dart:typed_data';
-
 import 'package:equatable/equatable.dart';
-import 'package:json_annotation/json_annotation.dart';
 
-class SalesBillEntity extends Equatable {
+class OrderBillEntity extends Equatable {
   final int? id;
   final int customerId;
   final String invoiceDate;
+  final int paymentMethodId;
   final double subTotal;
   final double totalTax;
-  final int paymentMethodId;
   final double totalDiscount;
   final double grandTotal;
+  final int? referenseNo;
+  final int orderType;
+  final int orderStatus;
   final String? notes;
   final String createdAt;
+  final int createdBy;
   final String? updatedAt;
-  final String? deletedAt;
-  final int? createdBy;
   final int? updatedBy;
+  final String? deletedAt;
 
-  const SalesBillEntity({
+  const OrderBillEntity({
     this.id,
     required this.customerId,
     required this.invoiceDate,
+    required this.paymentMethodId,
     required this.subTotal,
     required this.totalTax,
-    required this.paymentMethodId,
     required this.totalDiscount,
     required this.grandTotal,
+    this.referenseNo,
+    required this.orderType,
+    required this.orderStatus,
     this.notes,
     required this.createdAt,
+    required this.createdBy,
     this.updatedAt,
-    this.deletedAt,
-    this.createdBy,
     this.updatedBy,
+    this.deletedAt,
   });
 
-  factory SalesBillEntity.empty() {
-    return const SalesBillEntity(
+  factory OrderBillEntity.empty() {
+    return OrderBillEntity(
       id: null,
       customerId: 0,
       invoiceDate: '',
+      paymentMethodId: 0,
       subTotal: 0.0,
       totalTax: 0.0,
-      paymentMethodId: 0,
       totalDiscount: 0.0,
       grandTotal: 0.0,
+      referenseNo: null,
+      orderType: 0,
+      orderStatus: 0,
       notes: '',
       createdAt: '',
+      createdBy: 0,
       updatedAt: null,
-      deletedAt: null,
-      createdBy: null,
       updatedBy: null,
+      deletedAt: null,
     );
   }
 
-  SalesBillEntity copyWith({
+  OrderBillEntity copyWith({
     int? id,
     int? customerId,
     String? invoiceDate,
+    int? paymentMethodId,
     double? subTotal,
     double? totalTax,
-    int? paymentMethodId,
     double? totalDiscount,
     double? grandTotal,
+    int? referenseNo,
+    int? orderType,
+    int? orderStatus,
     String? notes,
     String? createdAt,
-    String? updatedAt,
-    String? deletedAt,
     int? createdBy,
+    String? updatedAt,
     int? updatedBy,
+    String? deletedAt,
   }) {
-    return SalesBillEntity(
+    return OrderBillEntity(
       id: id ?? this.id,
       customerId: customerId ?? this.customerId,
       invoiceDate: invoiceDate ?? this.invoiceDate,
+      paymentMethodId: paymentMethodId ?? this.paymentMethodId,
       subTotal: subTotal ?? this.subTotal,
       totalTax: totalTax ?? this.totalTax,
-      paymentMethodId: paymentMethodId ?? this.paymentMethodId,
       totalDiscount: totalDiscount ?? this.totalDiscount,
       grandTotal: grandTotal ?? this.grandTotal,
+      referenseNo: referenseNo ?? this.referenseNo,
+      orderType: orderType ?? this.orderType,
+      orderStatus: orderStatus ?? this.orderStatus,
       notes: notes ?? this.notes,
       createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
-      deletedAt: deletedAt ?? this.deletedAt,
       createdBy: createdBy ?? this.createdBy,
+      updatedAt: updatedAt ?? this.updatedAt,
       updatedBy: updatedBy ?? this.updatedBy,
+      deletedAt: deletedAt ?? this.deletedAt,
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'customerId': customerId,
+      'invoiceDate': invoiceDate,
+      'paymentMethodId': paymentMethodId,
+      'subTotal': subTotal,
+      'totalTax': totalTax,
+      'totalDiscount': totalDiscount,
+      'grandTotal': grandTotal,
+      'referenseNo': referenseNo,
+      'orderType': orderType,
+      'orderStatus': orderStatus,
+      'notes': notes,
+      'createdAt': createdAt,
+      'createdBy': createdBy,
+      'updatedAt': updatedAt,
+      'updatedBy': updatedBy,
+      'deletedAt': deletedAt,
+    };
   }
 
   @override
@@ -94,16 +128,19 @@ class SalesBillEntity extends Equatable {
     id,
     customerId,
     invoiceDate,
+    paymentMethodId,
     subTotal,
     totalTax,
-    paymentMethodId,
     totalDiscount,
     grandTotal,
+    referenseNo,
+    orderType,
+    orderStatus,
     notes,
     createdAt,
-    updatedAt,
-    deletedAt,
     createdBy,
+    updatedAt,
     updatedBy,
+    deletedAt,
   ];
 }

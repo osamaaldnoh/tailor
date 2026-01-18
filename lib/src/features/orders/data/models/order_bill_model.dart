@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:json_annotation/json_annotation.dart';
 import 'package:tailoring/src/core/services/db/app_db.dart';
-import 'package:tailoring/src/features/orders/domain/entities/orders_bill_entity%20.dart';
+import 'package:tailoring/src/features/orders/domain/entities/orders_bill_entity.dart';
 
 part 'order_bill_model.g.dart'; // تم تغيير اسم الملف المولد
 

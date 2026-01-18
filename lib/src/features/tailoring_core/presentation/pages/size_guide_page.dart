@@ -34,7 +34,7 @@ class SizeGuidePage extends StatelessWidget {
       body: GetBuilder<SizeGuidesController>(
         builder: (controller) {
           // عرض loading بسيط
-          if (controller.isLoading) {
+          if (controller.isLoading.value) {
             return const Center(child: DSLoadingIndicator());
           }
 

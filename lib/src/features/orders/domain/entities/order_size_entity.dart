@@ -71,6 +71,22 @@ class OrderSizeEntity extends Equatable {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'sizeDetailsId': sizeDetailsId,
+      'billId': billId,
+      'itemId': itemId,
+      'sizeId': sizeId,
+      'sizeValue': sizeValue,
+      'sizeGuideId': sizeGuideId,
+      'createdAt': createdAt,
+      'createdBy': createdBy,
+      'updatedAt': updatedAt,
+      'updatedBy': updatedBy,
+      'deletedAt': deletedAt,
+    };
+  }
+
   @override
   List<Object?> get props => [
     sizeDetailsId,

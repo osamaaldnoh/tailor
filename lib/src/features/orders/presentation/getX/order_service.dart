@@ -1,5 +1,3 @@
+import 'package:get/get.dart';
 
-  import 'package:get/get.dart'; 
-  class SaleService extends GetxService {
-  }
-  
+class ordersService extends GetxService {}

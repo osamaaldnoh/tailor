@@ -80,39 +80,6 @@ class ItemsLocalDataSourceImpl implements ItemsLocalDataSource {
     }
   }
 
-  // @override
-  // Future<int> addItemGroup(ItemGroupModel model) async {
-  //   try {
-  //     final db = AppDatabase();
-  //     final response = await db.saveSingle(
-  //       db.itemGroupTable,
-  //       model.toCompanion(),
-  //     );
-  //     return response;
-  //   } catch (e) {
-  //     throw LocalDBException(e.toString());
-  //   }
-  // }
-
-  // @override
-  // Future<int> deletItemGroup(int id) async {
-  //   try {
-  //     final db = AppDatabase();
-
-  //     // التحقق من وجود أصناف مرتبطة قبل الحذف
-  //     final items = await db.fetchAll(db.itemTable);
-  //     if (items.any((item) => item.itemGroupId == id)) {
-  //       throw LocalDBException(
-  //         "لا يمكن حذف مجموعة الأصناف لوجود أصناف مرتبطة بها",
-  //       );
-  //     }
-
-  //     return db.deleteSingleById(db.itemGroupTable, (tbl) => tbl.id, id);
-  //   } catch (e) {
-  //     throw LocalDBException(e.toString());
-  //   }
-  // }
-
   @override
   Future<int> deleteItem(int id) async {
     try {
@@ -122,16 +89,6 @@ class ItemsLocalDataSourceImpl implements ItemsLocalDataSource {
       throw LocalDBException(e.toString());
     }
   }
-
-  // @override
-  // Future<List<ItemGroupModel>> fetchItemGroups() async {
-  //   try {
-  //     final db = AppDatabase();
-  //     return await db.fetchAll(db.itemGroupTable);
-  //   } catch (e) {
-  //     throw LocalDBException(e.toString());
-  //   }
-  // }
 
   @override
   Future<List<ItemModel>> fetchAllItems() async {

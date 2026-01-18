@@ -251,7 +251,7 @@ class DashboardPage extends StatelessWidget {
                 ),
 
                 const SizedBox(height: 16),
-                // SalesExpensesChart(),
+                // orderssExpensesChart(),
                 FlChartWidget(),
                 // قسم العملاء المضاف
                 const SizedBox(height: 20),
@@ -832,8 +832,8 @@ extension CustomIconExtension on ServicesType {
   }
 }
 
-class SalesExpensesChart extends StatelessWidget {
-  const SalesExpensesChart({super.key});
+class orderssExpensesChart extends StatelessWidget {
+  const orderssExpensesChart({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -892,15 +892,15 @@ class SalesExpensesChart extends StatelessWidget {
   }
 
   List<BarChartGroupData> get _barGroups {
-    final sales = [210.0, 190, 170, 200, 230, 220];
+    final orderss = [210.0, 190, 170, 200, 230, 220];
     final expenses = [110.0, 130, 100, 120, 160, 140];
 
-    return List.generate(sales.length, (i) {
+    return List.generate(orderss.length, (i) {
       return BarChartGroupData(
         x: i,
         barRods: [
           BarChartRodData(
-            toY: sales[i].toDouble(),
+            toY: orderss[i].toDouble(),
             width: 15,
             color: Get.context!.successColor,
             borderRadius: BorderRadius.circular(8),

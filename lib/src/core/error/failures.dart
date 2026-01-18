@@ -26,6 +26,10 @@ class ValidationFailure extends Failure {
   ValidationFailure(String message) : super(message: message, code: 3000);
 }
 
+class DatabaseFailure extends Failure {
+  DatabaseFailure(String message) : super(message: message, code: 4000);
+}
+
 // import 'package:equatable/equatable.dart';
 
 // abstract class Failure extends Equatable {

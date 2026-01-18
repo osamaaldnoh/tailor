@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tailoring/src/core/widgets/app_bars/custom_app_bar.dart';
 import 'package:get/get.dart';
 
-AppBar categorySelectionAppBar({
+AppBar OrderCreationAppBar({
   required Widget titleWidget,
   Color? bgColor,
   PreferredSizeWidget? bottom,

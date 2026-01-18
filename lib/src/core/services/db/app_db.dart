@@ -31,11 +31,7 @@ import 'package:tailoring/src/features/orders/data/models/order_detail_model.dar
 import 'package:tailoring/src/features/orders/data/models/order_model_model.dart';
 import 'package:tailoring/src/features/orders/data/models/order_option_model.dart';
 import 'package:tailoring/src/features/orders/data/models/order_size_model.dart';
-import 'package:tailoring/src/features/sale/data/models/model_detail_model.dart';
-import 'package:tailoring/src/features/sale/data/models/payment_method_model.dart';
-import 'package:tailoring/src/features/sale/data/models/sale_detail_model.dart';
-import 'package:tailoring/src/features/sale/data/models/sales_bill_model.dart';
-import 'package:tailoring/src/features/sale/data/models/size_detail_model.dart';
+import 'package:tailoring/src/features/tailoring_core/data/models/payment_method_model.dart';
 import 'package:tailoring/src/features/tailoring_core/data/models/clothing_type_model.dart';
 import 'package:tailoring/src/features/tailoring_core/data/models/fabric_category_model.dart';
 import 'package:tailoring/src/features/tailoring_core/data/models/fabrics_model.dart';

@@ -45,7 +45,7 @@ class ItemUnitController extends GetxController {
         );
       },
       (data) {
-        itemUnits = data;
+        itemUnits.assignAll(data);
       },
     );
 
@@ -106,4 +106,127 @@ class ItemUnitController extends GetxController {
       },
     );
   }
+
+  // الحصول على سعر التجزئة للوحدة
+  int getRetailPrice(int itemId) {
+    final unit = itemUnits.firstWhere(
+      (unit) => unit.itemId == itemId && unit.unitorders == true,
+      orElse: () => ItemUnitEntity.empty(),
+    );
+
+    return unit.retailPrice;
+  }
+
+  ItemUnitEntity findUnitById(int id) {
+    return itemUnits.firstWhere(
+      (unit) => unit.id == id,
+      orElse: () => ItemUnitEntity.empty(),
+    );
+  }
+
+  ItemUnitEntity findUnitByItemId(int itemId) {
+    return itemUnits.firstWhere(
+      (unit) => unit.itemId == itemId,
+      orElse: () => ItemUnitEntity.empty(),
+    );
+  }
+
+  // // ========== دوال الاستعلام ==========
+
+  // // الحصول على وحدات صنف معين
+  // List<ItemUnitEntity> getUnitsByItemId(int itemId) {
+  //   return itemUnits.where((unit) => unit.itemId == itemId).toList();
+  // }
+
+  // // الحصول على الوحدة الرئيسية للصنف
+  // ItemUnitEntity? getMainUnitForItem(int itemId) {
+  //   return itemUnits.firstWhereOrNull(
+  //     (unit) => unit.itemId == itemId && unit.unitFactor == 1,
+  //   );
+  // }
+
+  // // الحصول على وحدات القياس المتاحة للطلب
+  // List<ItemUnitEntity> getAvailableUnitsForOrder(int itemId) {
+  //   return getUnitsByItemId(itemId).where((unit) => unit.isAvailableForOrder()).toList();
+  // }
+
+  // // الحصول على وحدات القياس المتاحة للبيع
+  // List<ItemUnitEntity> getAvailableUnitsForSale(int itemId) {
+  //   return getUnitsByItemId(itemId).where((unit) => unit.isAvailableForSale()).toList();
+  // }
+
+  // // الحصول على سعر الوحدة للطلب
+  // int getUnitPriceForOrder(int itemId, int unitId) {
+  //   final unit = itemUnits.firstWhereOrNull(
+  //     (unit) => unit.itemId == itemId && unit.itemUnitId == unitId,
+  //   );
+
+  //   return unit?.getPriceForOrder() ?? 0;
+  // }
+
+  // // الحصول على سعر التجزئة للوحدة
+  // int getRetailPrice(int itemId, int unitId) {
+  //   final unit = itemUnits.firstWhereOrNull(
+  //     (unit) => unit.itemId == itemId && unit.itemUnitId == unitId,
+  //   );
+
+  //   return unit?.retailPrice ?? 0;
+  // }
+
+  // // الحصول على السعر بعد الخصم
+  // double getPriceAfterDiscount(int itemId, int unitId) {
+  //   final unit = itemUnits.firstWhereOrNull(
+  //     (unit) => unit.itemId == itemId && unit.itemUnitId == unitId,
+  //   );
+
+  //   return unit?.getPriceAfterDiscount() ?? 0.0;
+  // }
+
+  // // التحقق من وجود وحدات للصنف
+  // bool hasUnitsForItem(int itemId) {
+  //   return getUnitsByItemId(itemId).isNotEmpty;
+  // }
+
+  // // الحصول على الوحدة بواسطة الباركود
+  // ItemUnitEntity? getUnitByBarcode(String barcode) {
+  //   return itemUnits.firstWhereOrNull((unit) => unit.unitBarcode == barcode);
+  // }
+
+  // // الحصول على أفضل سعر متاح للصنف
+  // double getBestPriceForItem(int itemId) {
+  //   final availableUnits = getAvailableUnitsForOrder(itemId);
+  //   if (availableUnits.isEmpty) return 0.0;
+
+  //   double bestPrice = double.infinity;
+  //   for (var unit in availableUnits) {
+  //     final price = unit.getPriceForOrder();
+  //     if (price < bestPrice) {
+  //       bestPrice = price.toDouble();
+  //     }
+  //   }
+
+  //   return bestPrice == double.infinity ? 0.0 : bestPrice;
+  // }
+
+  // // الحصول على معلومات الوحدة
+  // String getUnitInfo(ItemUnitEntity unit) {
+  //   return '${unit.wholeordersprice} ر.س (جملة) - ${unit.retailPrice} ر.س (تجزئة)${unit.spacialPrice != null ? ' - ${unit.spacialPrice} ر.س (خاص)' : ''}';
+  // }
+
+  // // الحصول على عامل التحويل بين وحدتين
+  // double? getConversionFactor(int itemId, int fromUnitId, int toUnitId) {
+  //   final fromUnit = itemUnits.firstWhereOrNull(
+  //     (unit) => unit.itemId == itemId && unit.itemUnitId == fromUnitId,
+  //   );
+
+  //   final toUnit = itemUnits.firstWhereOrNull(
+  //     (unit) => unit.itemId == itemId && unit.itemUnitId == toUnitId,
+  //   );
+
+  //   if (fromUnit == null || toUnit == null || fromUnit.unitFactor == null || toUnit.unitFactor == null) {
+  //     return null;
+  //   }
+
+  //   return toUnit.unitFactor! / fromUnit.unitFactor!;
+  // }
 }

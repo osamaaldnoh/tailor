@@ -46,6 +46,17 @@ class OrderOptionEntity extends Equatable {
     );
   }
 
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id,
+      'billId': billId,
+      'itemId': itemId,
+      'sewingOptionsId': sewingOptionsId,
+      'createdAt': createdAt,
+      'updatedAt': updatedAt,
+    };
+  }
+
   @override
   List<Object?> get props => [
     id,

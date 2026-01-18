@@ -101,11 +101,15 @@ class AppPages {
     GetPage(name: AppRoutes.orderPage, page: () => OrderPage()),
 
     GetPage(
-      name: AppRoutes.categorySelectionPage,
-      page: () => CategorySelectionPage(),
+      name: AppRoutes.orderCreationPage,
+      page: () => OrderCreationPage(),
       bindings: [
+        UnitGuidesBinding(),
+        ItemUnitBinding(),
         ItemBinding(),
+        SizeGuidesBinding(),
         ModelCategoriesBinding(), ModelsBinding(),
+        SewingOptionsBinding(),
         //  ordersBinding()
       ],
     ),

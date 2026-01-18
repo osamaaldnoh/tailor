@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tailoring/src/features/sale/presentation/getX/sale_controller.dart';
+import 'package:tailoring/src/features/orders/presentation/getX/order_controller.dart';
 
-class BuildMainStepperWidget extends StatelessWidget {
-  const BuildMainStepperWidget({super.key});
+class OrderStepperWidget extends StatelessWidget {
+  const OrderStepperWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<CategorySelectionController>(
+    return GetBuilder<OrderController>(
       builder: (ctrl) {
         return Row(
           children: List.generate(ctrl.steps.length, (index) {

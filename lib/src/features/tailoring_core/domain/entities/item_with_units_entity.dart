@@ -49,7 +49,7 @@ class ItemWithUnits {
 //     int? unitId,
 //     required int itemUnitId,
 //     int? unitFactor,
-//     required int wholeSaleprice,
+//     required int wholeordersprice,
 //     required int retailPrice,
 //     int? spacialPrice,
 //     required int intialCost,
@@ -57,7 +57,7 @@ class ItemWithUnits {
 //     required String unitBarcode,
 //     bool? stopBarcode,
 //     bool? unitBuy,
-//     bool? unitSale,
+//     bool? unitorders,
 //     bool? unitStop,
 //   }) {
 //     final itemEntity = ItemEntity(
@@ -88,7 +88,7 @@ class ItemWithUnits {
 //       itemId: itemId ?? 0,
 //       itemUnitId: itemUnitId,
 //       unitFactor: unitFactor ?? 1,
-//       wholeSaleprice: wholeSaleprice,
+//       wholeordersprice: wholeordersprice,
 //       retailPrice: retailPrice,
 //       spacialPrice: spacialPrice,
 //       intialCost: intialCost,
@@ -96,7 +96,7 @@ class ItemWithUnits {
 //       unitBarcode: unitBarcode,
 //       stopBarcode: stopBarcode ?? false,
 //       unitBuy: unitBuy ?? true,
-//       unitSale: unitSale ?? true,
+//       unitorders: unitorders ?? true,
 //       unitStop: unitStop ?? false,
 //       createdAt: createdAt,
 //       createdBy: createdBy,
@@ -186,8 +186,8 @@ class ItemWithUnits {
 //   }
 
 //   // الحصول على وحدات البيع
-//   List<ItemUnitEntity> get saleUnits {
-//     return units.where((unit) => unit.unitSale != false).toList();
+//   List<ItemUnitEntity> get ordersUnits {
+//     return units.where((unit) => unit.unitorders != false).toList();
 //   }
 
 //   // الحصول على وحدات الشراء
@@ -225,7 +225,7 @@ class ItemWithUnits {
     
 //     // التحقق من صحة وحدات القياس
 //     for (final unit in units) {
-//       if (unit.wholeSaleprice <= 0) return false;
+//       if (unit.wholeordersprice <= 0) return false;
 //       if (unit.retailPrice <= 0) return false;
 //       if (unit.intialCost <= 0) return false;
 //       if (unit.unitBarcode.isEmpty) return false;
@@ -264,7 +264,7 @@ class ItemWithUnits {
 //         'item_id': unit.itemId,
 //         'item_unit_id': unit.itemUnitId,
 //         'unit_factor': unit.unitFactor,
-//         'whole_saleprice': unit.wholeSaleprice,
+//         'whole_ordersprice': unit.wholeordersprice,
 //         'retail_price': unit.retailPrice,
 //         'spacial_price': unit.spacialPrice,
 //         'intial_cost': unit.intialCost,
@@ -272,7 +272,7 @@ class ItemWithUnits {
 //         'unit_barcode': unit.unitBarcode,
 //         'stop_barcode': unit.stopBarcode,
 //         'unit_buy': unit.unitBuy,
-//         'unit_sale': unit.unitSale,
+//         'unit_orders': unit.unitorders,
 //         'unit_stop': unit.unitStop,
 //         'created_at': unit.createdAt,
 //         'created_by': unit.createdBy,

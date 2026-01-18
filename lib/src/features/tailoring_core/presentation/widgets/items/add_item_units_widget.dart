@@ -34,7 +34,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
   int? _selectedUnitId;
   int _unitFactor = 1;
   double _retailPrice = 0;
-  double _wholeSalePrice = 0;
+  double _wholeordersPrice = 0;
   double _initialCost = 0;
   double _specialPrice = 0;
   double _itemDiscount = 0;
@@ -122,7 +122,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
       );
       return false;
     }
-    if (_wholeSalePrice <= 0) {
+    if (_wholeordersPrice <= 0) {
       Get.snackbar(
         'خطأ',
         'يرجى إدخال سعر الجملة',
@@ -143,7 +143,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
       itemId: widget.item.id ?? 0,
       itemUnitId: _selectedUnitId!,
       unitFactor: _unitFactor,
-      wholeSaleprice: _wholeSalePrice.toInt(),
+      wholeordersprice: _wholeordersPrice.toInt(),
       retailPrice: _retailPrice.toInt(),
       spacialPrice: _specialPrice.toInt(),
       intialCost: _initialCost.toInt(),
@@ -151,7 +151,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
       unitBarcode: _unitBarcode,
       stopBarcode: _stopBarcode,
       unitBuy: true,
-      unitSale: true,
+      unitorders: true,
       unitStop: _unitStop,
       createdAt: DateTime.now().toIso8601String(),
       createdBy: 1,
@@ -174,7 +174,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
       _selectedUnitId = activeUnits.isNotEmpty ? activeUnits.first.id : null;
       _unitFactor = 1;
       _retailPrice = 0;
-      _wholeSalePrice = 0;
+      _wholeordersPrice = 0;
       _initialCost = 0;
       _specialPrice = 0;
       _itemDiscount = 0;
@@ -373,10 +373,10 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
                   child: DSInputField(
                     title: 'سعر بيع تجزئة',
                     hint: '0',
-                    initialValue: _wholeSalePrice.toString(),
+                    initialValue: _wholeordersPrice.toString(),
                     onChanged: (value) {
                       setState(() {
-                        _wholeSalePrice = double.tryParse(value) ?? 0;
+                        _wholeordersPrice = double.tryParse(value) ?? 0;
                       });
                     },
                     type: DSInputType.number,
@@ -527,7 +527,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 //   int? _selectedUnitId;
 //   int _unitFactor = 1;
 //   double _retailPrice = 0;
-//   double _wholeSalePrice = 0;
+//   double _wholeordersPrice = 0;
 //   double _initialCost = 0;
 //   double _specialPrice = 0;
 //   double _itemDiscount = 0;
@@ -595,7 +595,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 //       );
 //       return false;
 //     }
-//     if (_wholeSalePrice <= 0) {
+//     if (_wholeordersPrice <= 0) {
 //       Get.snackbar(
 //         'خطأ',
 //         'يرجى إدخال سعر الجملة',
@@ -616,7 +616,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 //       itemId: widget.item.id ?? 0,
 //       itemUnitId: _selectedUnitId!,
 //       unitFactor: _unitFactor,
-//       wholeSaleprice: _wholeSalePrice.toInt(),
+//       wholeordersprice: _wholeordersPrice.toInt(),
 //       retailPrice: _retailPrice.toInt(),
 //       spacialPrice: _specialPrice.toInt(),
 //       intialCost: _initialCost.toInt(),
@@ -624,7 +624,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 //       unitBarcode: _unitBarcode,
 //       stopBarcode: _stopBarcode,
 //       unitBuy: true,
-//       unitSale: true,
+//       unitorders: true,
 //       unitStop: _unitStop,
 //       createdAt: DateTime.now().toIso8601String(),
 //       createdBy: 1,
@@ -647,7 +647,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 //       _selectedUnitId = activeUnits.isNotEmpty ? activeUnits.first.id : null;
 //       _unitFactor = 1;
 //       _retailPrice = 0;
-//       _wholeSalePrice = 0;
+//       _wholeordersPrice = 0;
 //       _initialCost = 0;
 //       _specialPrice = 0;
 //       _itemDiscount = 0;
@@ -821,10 +821,10 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 //                   child: DSInputField(
 //                     title: 'سعر بيع تجزئة',
 //                     hint: '0',
-//                     initialValue: _wholeSalePrice.toString(),
+//                     initialValue: _wholeordersPrice.toString(),
 //                     onChanged: (value) {
 //                       setState(() {
-//                         _wholeSalePrice = double.tryParse(value) ?? 0;
+//                         _wholeordersPrice = double.tryParse(value) ?? 0;
 //                       });
 //                     },
 //                     type: DSInputType.number,
@@ -979,7 +979,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // //   int _selectedUnitId = 1;
 // //   int _unitFactor = 1;
 // //   double _retailPrice = 0;
-// //   double _wholeSalePrice = 0;
+// //   double _wholeordersPrice = 0;
 // //   double _initialCost = 0;
 // //   double _specialPrice = 0;
 // //   double _itemDiscount = 0;
@@ -1023,7 +1023,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // //       );
 // //       return false;
 // //     }
-// //     if (_wholeSalePrice <= 0) {
+// //     if (_wholeordersPrice <= 0) {
 // //       Get.snackbar(
 // //         'خطأ',
 // //         'يرجى إدخال سعر الجملة',
@@ -1043,7 +1043,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // //       itemId: widget.item.id ?? 0,
 // //       itemUnitId: _selectedUnitId,
 // //       unitFactor: _unitFactor,
-// //       wholeSaleprice: _wholeSalePrice.toInt(),
+// //       wholeordersprice: _wholeordersPrice.toInt(),
 // //       retailPrice: _retailPrice.toInt(),
 // //       spacialPrice: _specialPrice.toInt(),
 // //       intialCost: _initialCost.toInt(),
@@ -1051,7 +1051,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // //       unitBarcode: _unitBarcode,
 // //       stopBarcode: _stopBarcode,
 // //       unitBuy: true,
-// //       unitSale: true,
+// //       unitorders: true,
 // //       unitStop: _unitStop,
 // //       createdAt: DateTime.now().toString(),
 // //       createdBy: 1,
@@ -1066,7 +1066,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // //       _selectedUnitId = 1;
 // //       _unitFactor = 1;
 // //       _retailPrice = 0;
-// //       _wholeSalePrice = 0;
+// //       _wholeordersPrice = 0;
 // //       _initialCost = 0;
 // //       _specialPrice = 0;
 // //       _itemDiscount = 0;
@@ -1216,10 +1216,10 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // //                   child: DSInputField(
 // //                     title: 'سعر بيع تجزئة',
 // //                     hint: '0',
-// //                     initialValue: _wholeSalePrice.toString(),
+// //                     initialValue: _wholeordersPrice.toString(),
 // //                     onChanged: (value) {
 // //                       setState(() {
-// //                         _wholeSalePrice = double.tryParse(value) ?? 0;
+// //                         _wholeordersPrice = double.tryParse(value) ?? 0;
 // //                       });
 // //                     },
 // //                     type: DSInputType.number,
@@ -1387,7 +1387,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // // //           itemId: widget.item.id ?? 0,
 // // //           itemUnitId: _unitOptions.first['id'] as int,
 // // //           unitFactor: _unitOptions.first['factor'] as int,
-// // //           wholeSaleprice: 0,
+// // //           wholeordersprice: 0,
 // // //           retailPrice: 0,
 // // //           spacialPrice: 0,
 // // //           intialCost: 0,
@@ -1395,7 +1395,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // // //           unitBarcode: '',
 // // //           stopBarcode: false,
 // // //           unitBuy: true,
-// // //           unitSale: true,
+// // //           unitorders: true,
 // // //           unitStop: false,
 // // //           createdAt: DateTime.now().toString(),
 // // //           createdBy: 1,
@@ -1430,7 +1430,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // // //         );
 // // //         return false;
 // // //       }
-// // //       if (unit.wholeSaleprice <= 0) {
+// // //       if (unit.wholeordersprice <= 0) {
 // // //         Get.snackbar(
 // // //           'خطأ',
 // // //           'يرجى إدخال سعر الجملة للوحدة ${i + 1}',
@@ -1662,11 +1662,11 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // // //               child: DSInputField(
 // // //                 title: 'سعر الجملة *',
 // // //                 hint: '0',
-// // //                 initialValue: unit.wholeSaleprice.toString(),
+// // //                 initialValue: unit.wholeordersprice.toString(),
 // // //                 onChanged: (value) {
 // // //                   _updateUnit(
 // // //                     index,
-// // //                     unit.copyWith(wholeSaleprice: int.tryParse(value) ?? 0),
+// // //                     unit.copyWith(wholeordersprice: int.tryParse(value) ?? 0),
 // // //                   );
 // // //                 },
 // // //                 type: DSInputType.number,
@@ -1824,7 +1824,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // // // //           itemId: widget.item.id ?? 0,
 // // // //           itemUnitId: _unitOptions.first['id'] as int,
 // // // //           unitFactor: _unitOptions.first['factor'] as int,
-// // // //           wholeSaleprice: 0,
+// // // //           wholeordersprice: 0,
 // // // //           retailPrice: 0,
 // // // //           spacialPrice: 0,
 // // // //           intialCost: 0,
@@ -1832,7 +1832,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // // // //           unitBarcode: '',
 // // // //           stopBarcode: false,
 // // // //           unitBuy: true,
-// // // //           unitSale: true,
+// // // //           unitorders: true,
 // // // //           unitStop: false,
 // // // //           createdAt: DateTime.now().toString(),
 // // // //           createdBy: 1,
@@ -1867,7 +1867,7 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // // // //         );
 // // // //         return false;
 // // // //       }
-// // // //       if (unit.wholeSaleprice <= 0) {
+// // // //       if (unit.wholeordersprice <= 0) {
 // // // //         Get.snackbar(
 // // // //           'خطأ',
 // // // //           'يرجى إدخال سعر الجملة للوحدة ${i + 1}',
@@ -2144,11 +2144,11 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // // // //                 child: DSInputField(
 // // // //                   title: 'سعر الجملة *',
 // // // //                   hint: '0',
-// // // //                   initialValue: unit.wholeSaleprice.toString(),
+// // // //                   initialValue: unit.wholeordersprice.toString(),
 // // // //                   onChanged: (value) {
 // // // //                     _updateUnit(
 // // // //                       index,
-// // // //                       unit.copyWith(wholeSaleprice: int.tryParse(value) ?? 0),
+// // // //                       unit.copyWith(wholeordersprice: int.tryParse(value) ?? 0),
 // // // //                     );
 // // // //                   },
 // // // //                   type: DSInputType.number,
@@ -2240,10 +2240,10 @@ class _AddItemUnitsWidgetState extends State<AddItemUnitsWidget> {
 // // // //               ),
 // // // //               Expanded(
 // // // //                 child: LabeledCheckbox(
-// // // //                   value: unit.unitSale ?? true,
+// // // //                   value: unit.unitorders ?? true,
 // // // //                   label: 'مسموح بالبيع',
 // // // //                   onChanged: (val) {
-// // // //                     _updateUnit(index, unit.copyWith(unitSale: val ?? true));
+// // // //                     _updateUnit(index, unit.copyWith(unitorders: val ?? true));
 // // // //                   },
 // // // //                 ),
 // // // //               ),

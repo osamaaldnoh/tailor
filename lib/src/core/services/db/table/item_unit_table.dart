@@ -7,7 +7,7 @@ class ItemUnitTable extends Table {
   IntColumn get itemId => integer()();
   IntColumn get itemUnitId => integer()();
   IntColumn get unitFactor => integer().nullable()();
-  IntColumn get wholeSaleprice => integer()();
+  IntColumn get wholeordersprice => integer()();
   IntColumn get retailPrice => integer()();
   IntColumn get spacialPrice => integer().nullable()();
   IntColumn get intialCost => integer()();
@@ -15,7 +15,7 @@ class ItemUnitTable extends Table {
   TextColumn get unitBarcode => text()();
   BoolColumn get stopBarcode => boolean().nullable()();
   BoolColumn get unitBuy => boolean().nullable()();
-  BoolColumn get unitSale => boolean().nullable()();
+  BoolColumn get unitorders => boolean().nullable()();
   BoolColumn get unitStop => boolean().nullable()();
   TextColumn get createdAt => text()();
   IntColumn get createdBy => integer().nullable()();

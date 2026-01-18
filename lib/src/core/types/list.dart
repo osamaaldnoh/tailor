@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:tailoring/src/features/main/presentation/pages/home_dashbord_page.dart';
 import 'package:tailoring/src/features/main/presentation/pages/pages.dart';
-import 'package:tailoring/src/features/sale/presentation/pages/pages.dart';
+import 'package:tailoring/src/features/orders/presentation/pages/pages.dart';
 import 'package:tailoring/src/features/tailoring_core/presentation/pages/pages.dart';
 
 class AppList {
@@ -14,7 +14,7 @@ class AppList {
     },
 
     {
-      'page': SalePage(),
+      'page': OrderPage(),
       'title': 'Settings',
       'icon': Icons.swap_horiz_outlined,
     },

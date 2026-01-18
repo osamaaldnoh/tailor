@@ -1,5 +1,3 @@
+import 'package:get/get.dart';
 
-  import 'package:get/get.dart'; 
-  class SaleState extends GetXState {
-  }
-  
+class ordersState extends GetXState {}

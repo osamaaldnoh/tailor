@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:tailoring/src/core/constants/app_colors.dart';
 import 'package:tailoring/src/core/extensions/context_extensions.dart';
 import 'package:tailoring/src/core/extensions/style_context.dart';
-import 'package:tailoring/src/core/types/sale_type.dart';
+import 'package:tailoring/src/core/types/orders_type.dart';
 import 'package:tailoring/src/core/widgets/custom_icon_widget.dart';
 import 'package:tailoring/src/core/widgets/custom_text.dart';
 
@@ -43,7 +43,7 @@ class OrderPage extends StatelessWidget {
                 childAspectRatio: 1.0,
 
                 children:
-                    SaleTypes.items
+                    ordersTypes.items
                         .map(
                           (e) => _FeatureCard(
                             color: e.color,

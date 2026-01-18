@@ -5,14 +5,14 @@ import 'package:get/get.dart';
 import 'package:tailoring/src/core/constants/app_colors.dart';
 import 'package:tailoring/src/core/routes/app_routes.dart';
 
-class SaleType {
+class ordersType {
   final int id;
   final String title;
   final IconData icon;
   final Color color;
   final VoidCallback onTap;
 
-  SaleType({
+  ordersType({
     required this.id,
     required this.title,
     required this.icon,
@@ -22,24 +22,24 @@ class SaleType {
 }
 
 // الألوان المعدلة لتتناسب مع التصميم الرسمي
-class SaleTypes {
-  static List<SaleType> items = [
-    SaleType(
+class ordersTypes {
+  static List<ordersType> items = [
+    ordersType(
       id: 1,
       title: 'قياس جديد',
       color: AppColorsLight.primary,
       icon: FontAwesomeIcons.ruler,
-      onTap: () => Get.toNamed(AppRoutes.categorySelectionPage),
+      onTap: () => Get.toNamed(AppRoutes.orderCreationPage),
     ),
 
-    // SaleType(
+    // ordersType(
     //   id: 2,
     //   title: 'المجموعات',
     //   color: AppColorsLight.primary,
     //   icon: FontAwesomeIcons.layerGroup,
     //   onTap: () => Get.toNamed(AppRoutes.itemGroupsPage),
     // ),
-    // SaleType(
+    // ordersType(
     //   id: 2,
     //   title: 'دليل الإصناف',
     //   color: AppColorsLight.primary,
@@ -47,35 +47,35 @@ class SaleTypes {
     //   onTap: () => Get.toNamed(AppRoutes.itemsPage),
     // ),
 
-    // SaleType(
+    // ordersType(
     //   id: 3,
     //   title: 'تصنيف الموديلات',
     //   color: AppColorsLight.primary,
     //   icon: FontAwesomeIcons.folderTree,
     //   onTap: () => Get.toNamed(AppRoutes.modelsCategoriesPage),
     // ),
-    // SaleType(
+    // ordersType(
     //   id: 4,
     //   title: 'الموديلات',
     //   color: AppColorsLight.primary,
     //   icon: FontAwesomeIcons.shirt,
     //   onTap: () => Get.toNamed(AppRoutes.modelsPage),
     // ),
-    // SaleType(
+    // ordersType(
     //   id: 5,
     //   title: 'القياسات',
     //   color: AppColorsLight.primary,
     //   icon: FontAwesomeIcons.rulerCombined,
     //   onTap: () => Get.toNamed(AppRoutes.sizeGuidePage),
     // ),
-    // SaleType(
+    // ordersType(
     //   id: 6,
     //   title: 'الخيارات الفرعية',
     //   color: AppColorsLight.primary,
     //   icon: FontAwesomeIcons.layerGroup,
     //   onTap: () => Get.toNamed(AppRoutes.sewingOptionsPage),
     // ),
-    // SaleType(
+    // ordersType(
     //   id: 7,
     //   title: 'الثياب',
     //   color: AppColorsLight.primary,
@@ -89,14 +89,14 @@ class SaleTypes {
 // import 'package:get/get.dart';
 // import 'package:tailoring/src/core/routes/routes.dart';
 
-// class SaleType {
+// class ordersType {
 //   final int id;
 //   final String title;
 //   final IconData icon;
 //   final Color color;
 //   final VoidCallback onTap;
 
-//   SaleType({
+//   ordersType({
 //     required this.id,
 //     required this.title,
 //     required this.icon,
@@ -105,44 +105,44 @@ class SaleTypes {
 //   });
 // }
 
-// class SaleTypes {
-//   static List<SaleType> items = [
-//     SaleType(
+// class ordersTypes {
+//   static List<ordersType> items = [
+//     ordersType(
 //       id: 1,
 //       title: 'الوحدات',
 //       color: const Color(0xff37B6BD),
 //       icon: FontAwesomeIcons.boxesStacked,
 //       onTap: () => Get.toNamed(AppRoutes.unitsPage),
 //     ),
-//     SaleType(
+//     ordersType(
 //       id: 2,
 //       title: 'الموديلات',
 //       color: Colors.blue,
 //       icon: FontAwesomeIcons.boxTissue,
 //       onTap: () => Get.toNamed(AppRoutes.modelsPage),
 //     ),
-//     SaleType(
+//     ordersType(
 //       id: 3,
 //       title: 'تصنيف الموديلات',
 //       color: Colors.green,
 //       icon: FontAwesomeIcons.folderTree,
 //       onTap: () => Get.toNamed(AppRoutes.modelsCategoriesPage),
 //     ),
-//     SaleType(
+//     ordersType(
 //       id: 4,
 //       title: 'القياسات',
 //       color: Colors.orange,
 //       icon: FontAwesomeIcons.calculator,
 //       onTap: () {},
 //     ),
-//     SaleType(
+//     ordersType(
 //       id: 5,
 //       title: 'الخيارات الفرعية',
 //       color: Colors.blue,
 //       icon: FontAwesomeIcons.dollyBox,
 //       onTap: () {},
 //     ),
-//     SaleType(
+//     ordersType(
 //       id: 6,
 //       title: 'الثياب',
 //       color: Colors.purple,

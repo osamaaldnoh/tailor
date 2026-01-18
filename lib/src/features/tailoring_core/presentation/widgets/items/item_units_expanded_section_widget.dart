@@ -355,7 +355,7 @@ class ExpandableUnitWidget extends StatelessWidget {
                         UnitAttributeWidget(
                           label: "سعر الجملة",
                           value: CurrencyFormatter.format(
-                            unit.wholeSaleprice.toString(),
+                            unit.wholeordersprice.toString(),
                           ),
                         ),
                       ],
@@ -446,13 +446,13 @@ class ExpandableUnitWidget extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             color:
-                                unit.unitSale == true
+                                unit.unitorders == true
                                     ? context.successColor.withOpacity(0.1)
                                     : context.errorColor.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(6),
                             border: Border.all(
                               color:
-                                  unit.unitSale == true
+                                  unit.unitorders == true
                                       ? context.successColor
                                       : context.errorColor,
                               width: 1,
@@ -462,12 +462,12 @@ class ExpandableUnitWidget extends StatelessWidget {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(
-                                unit.unitSale == true
+                                unit.unitorders == true
                                     ? Icons.check_circle
                                     : Icons.cancel,
                                 size: 14,
                                 color:
-                                    unit.unitSale == true
+                                    unit.unitorders == true
                                         ? context.successColor
                                         : context.errorColor,
                               ),
@@ -476,7 +476,7 @@ class ExpandableUnitWidget extends StatelessWidget {
                                 'بيع',
                                 style: context.bodySmall?.copyWith(
                                   color:
-                                      unit.unitSale == true
+                                      unit.unitorders == true
                                           ? context.successColor
                                           : context.errorColor,
                                 ),
@@ -563,7 +563,7 @@ class ExpandableUnitWidget extends StatelessWidget {
       case 1:
         return unit.retailPrice;
       case 2:
-        return unit.wholeSaleprice;
+        return unit.wholeordersprice;
       case 3:
         return unit.spacialPrice ?? 0;
       default:
@@ -585,7 +585,7 @@ class ExpandableUnitWidget extends StatelessWidget {
         updatedUnit = unit.copyWith(retailPrice: intValue);
         break;
       case 2:
-        updatedUnit = unit.copyWith(wholeSaleprice: intValue);
+        updatedUnit = unit.copyWith(wholeordersprice: intValue);
         break;
       case 3:
         updatedUnit = unit.copyWith(spacialPrice: intValue);
@@ -1103,12 +1103,12 @@ class UnitAttributeWidget extends StatelessWidget {
 //                             vertical: 4,
 //                           ),
 //                           decoration: BoxDecoration(
-//                             color: unit.unitSale == true
+//                             color: unit.unitorders == true
 //                                 ? context.successColor.withOpacity(0.1)
 //                                 : context.errorColor.withOpacity(0.1),
 //                             borderRadius: BorderRadius.circular(6),
 //                             border: Border.all(
-//                               color: unit.unitSale == true
+//                               color: unit.unitorders == true
 //                                   ? context.successColor
 //                                   : context.errorColor,
 //                               width: 1,
@@ -1118,11 +1118,11 @@ class UnitAttributeWidget extends StatelessWidget {
 //                             // mainAxisSize: MainAxisSize.min,
 //                             children: [
 //                               Icon(
-//                                 unit.unitSale == true
+//                                 unit.unitorders == true
 //                                     ? Icons.check_circle
 //                                     : Icons.cancel,
 //                                 size: 14,
-//                                 color: unit.unitSale == true
+//                                 color: unit.unitorders == true
 //                                     ? context.successColor
 //                                     : context.errorColor,
 //                               ),
@@ -1130,7 +1130,7 @@ class UnitAttributeWidget extends StatelessWidget {
 //                               Text(
 //                                 'بيع',
 //                                 style: context.bodySmall?.copyWith(
-//                                   color: unit.unitSale == true
+//                                   color: unit.unitorders == true
 //                                       ? context.successColor
 //                                       : context.errorColor,
 //                                 ),
@@ -1213,7 +1213,7 @@ class UnitAttributeWidget extends StatelessWidget {
 //       case 1:
 //         return unit.retailPrice;
 //       case 2:
-//         return unit.wholeSaleprice;
+//         return unit.wholeordersprice;
 //       case 3:
 //         return unit.spacialPrice ?? 0;
 //       default:
@@ -1235,7 +1235,7 @@ class UnitAttributeWidget extends StatelessWidget {
 //         updatedUnit = unit.copyWith(retailPrice: intValue);
 //         break;
 //       case 2:
-//         updatedUnit = unit.copyWith(wholeSaleprice: intValue);
+//         updatedUnit = unit.copyWith(wholeordersprice: intValue);
 //         break;
 //       case 3:
 //         updatedUnit = unit.copyWith(spacialPrice: intValue);

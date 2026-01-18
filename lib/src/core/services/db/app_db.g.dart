@@ -4326,12 +4326,12 @@ class $ItemUnitTableTable extends ItemUnitTable
     type: DriftSqlType.int,
     requiredDuringInsert: false,
   );
-  static const VerificationMeta _wholeSalepriceMeta = const VerificationMeta(
-    'wholeSaleprice',
+  static const VerificationMeta _wholeorderspriceMeta = const VerificationMeta(
+    'wholeordersprice',
   );
   @override
-  late final GeneratedColumn<int> wholeSaleprice = GeneratedColumn<int>(
-    'whole_saleprice',
+  late final GeneratedColumn<int> wholeordersprice = GeneratedColumn<int>(
+    'whole_ordersprice',
     aliasedName,
     false,
     type: DriftSqlType.int,
@@ -4420,18 +4420,18 @@ class $ItemUnitTableTable extends ItemUnitTable
       'CHECK ("unit_buy" IN (0, 1))',
     ),
   );
-  static const VerificationMeta _unitSaleMeta = const VerificationMeta(
-    'unitSale',
+  static const VerificationMeta _unitordersMeta = const VerificationMeta(
+    'unitorders',
   );
   @override
-  late final GeneratedColumn<bool> unitSale = GeneratedColumn<bool>(
-    'unit_sale',
+  late final GeneratedColumn<bool> unitorders = GeneratedColumn<bool>(
+    'unit_orders',
     aliasedName,
     true,
     type: DriftSqlType.bool,
     requiredDuringInsert: false,
     defaultConstraints: GeneratedColumn.constraintIsAlways(
-      'CHECK ("unit_sale" IN (0, 1))',
+      'CHECK ("unit_orders" IN (0, 1))',
     ),
   );
   static const VerificationMeta _unitStopMeta = const VerificationMeta(
@@ -4524,7 +4524,7 @@ class $ItemUnitTableTable extends ItemUnitTable
     itemId,
     itemUnitId,
     unitFactor,
-    wholeSaleprice,
+    wholeordersprice,
     retailPrice,
     spacialPrice,
     intialCost,
@@ -4532,7 +4532,7 @@ class $ItemUnitTableTable extends ItemUnitTable
     unitBarcode,
     stopBarcode,
     unitBuy,
-    unitSale,
+    unitorders,
     unitStop,
     createdAt,
     createdBy,
@@ -4581,16 +4581,16 @@ class $ItemUnitTableTable extends ItemUnitTable
         unitFactor.isAcceptableOrUnknown(data['unit_factor']!, _unitFactorMeta),
       );
     }
-    if (data.containsKey('whole_saleprice')) {
+    if (data.containsKey('whole_ordersprice')) {
       context.handle(
-        _wholeSalepriceMeta,
-        wholeSaleprice.isAcceptableOrUnknown(
-          data['whole_saleprice']!,
-          _wholeSalepriceMeta,
+        _wholeorderspriceMeta,
+        wholeordersprice.isAcceptableOrUnknown(
+          data['whole_ordersprice']!,
+          _wholeorderspriceMeta,
         ),
       );
     } else if (isInserting) {
-      context.missing(_wholeSalepriceMeta);
+      context.missing(_wholeorderspriceMeta);
     }
     if (data.containsKey('retail_price')) {
       context.handle(
@@ -4657,10 +4657,10 @@ class $ItemUnitTableTable extends ItemUnitTable
         unitBuy.isAcceptableOrUnknown(data['unit_buy']!, _unitBuyMeta),
       );
     }
-    if (data.containsKey('unit_sale')) {
+    if (data.containsKey('unit_orders')) {
       context.handle(
-        _unitSaleMeta,
-        unitSale.isAcceptableOrUnknown(data['unit_sale']!, _unitSaleMeta),
+        _unitordersMeta,
+        unitorders.isAcceptableOrUnknown(data['unit_orders']!, _unitordersMeta),
       );
     }
     if (data.containsKey('unit_stop')) {
@@ -4735,10 +4735,10 @@ class $ItemUnitTableTable extends ItemUnitTable
         DriftSqlType.int,
         data['${effectivePrefix}unit_factor'],
       ),
-      wholeSaleprice:
+      wholeordersprice:
           attachedDatabase.typeMapping.read(
             DriftSqlType.int,
-            data['${effectivePrefix}whole_saleprice'],
+            data['${effectivePrefix}whole_ordersprice'],
           )!,
       retailPrice:
           attachedDatabase.typeMapping.read(
@@ -4772,9 +4772,9 @@ class $ItemUnitTableTable extends ItemUnitTable
         DriftSqlType.bool,
         data['${effectivePrefix}unit_buy'],
       ),
-      unitSale: attachedDatabase.typeMapping.read(
+      unitorders: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
-        data['${effectivePrefix}unit_sale'],
+        data['${effectivePrefix}unit_orders'],
       ),
       unitStop: attachedDatabase.typeMapping.read(
         DriftSqlType.bool,
@@ -4820,7 +4820,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
   final Value<int> itemId;
   final Value<int> itemUnitId;
   final Value<int?> unitFactor;
-  final Value<int> wholeSaleprice;
+  final Value<int> wholeordersprice;
   final Value<int> retailPrice;
   final Value<int?> spacialPrice;
   final Value<int> intialCost;
@@ -4828,7 +4828,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
   final Value<String> unitBarcode;
   final Value<bool?> stopBarcode;
   final Value<bool?> unitBuy;
-  final Value<bool?> unitSale;
+  final Value<bool?> unitorders;
   final Value<bool?> unitStop;
   final Value<String> createdAt;
   final Value<int?> createdBy;
@@ -4841,7 +4841,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     this.itemId = const Value.absent(),
     this.itemUnitId = const Value.absent(),
     this.unitFactor = const Value.absent(),
-    this.wholeSaleprice = const Value.absent(),
+    this.wholeordersprice = const Value.absent(),
     this.retailPrice = const Value.absent(),
     this.spacialPrice = const Value.absent(),
     this.intialCost = const Value.absent(),
@@ -4849,7 +4849,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     this.unitBarcode = const Value.absent(),
     this.stopBarcode = const Value.absent(),
     this.unitBuy = const Value.absent(),
-    this.unitSale = const Value.absent(),
+    this.unitorders = const Value.absent(),
     this.unitStop = const Value.absent(),
     this.createdAt = const Value.absent(),
     this.createdBy = const Value.absent(),
@@ -4863,7 +4863,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     required int itemId,
     required int itemUnitId,
     this.unitFactor = const Value.absent(),
-    required int wholeSaleprice,
+    required int wholeordersprice,
     required int retailPrice,
     this.spacialPrice = const Value.absent(),
     required int intialCost,
@@ -4871,7 +4871,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     required String unitBarcode,
     this.stopBarcode = const Value.absent(),
     this.unitBuy = const Value.absent(),
-    this.unitSale = const Value.absent(),
+    this.unitorders = const Value.absent(),
     this.unitStop = const Value.absent(),
     required String createdAt,
     this.createdBy = const Value.absent(),
@@ -4881,7 +4881,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     this.isDeleted = const Value.absent(),
   }) : itemId = Value(itemId),
        itemUnitId = Value(itemUnitId),
-       wholeSaleprice = Value(wholeSaleprice),
+       wholeordersprice = Value(wholeordersprice),
        retailPrice = Value(retailPrice),
        intialCost = Value(intialCost),
        itemDiscount = Value(itemDiscount),
@@ -4892,7 +4892,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     Expression<int>? itemId,
     Expression<int>? itemUnitId,
     Expression<int>? unitFactor,
-    Expression<int>? wholeSaleprice,
+    Expression<int>? wholeordersprice,
     Expression<int>? retailPrice,
     Expression<int>? spacialPrice,
     Expression<int>? intialCost,
@@ -4900,7 +4900,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     Expression<String>? unitBarcode,
     Expression<bool>? stopBarcode,
     Expression<bool>? unitBuy,
-    Expression<bool>? unitSale,
+    Expression<bool>? unitorders,
     Expression<bool>? unitStop,
     Expression<String>? createdAt,
     Expression<int>? createdBy,
@@ -4914,7 +4914,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
       if (itemId != null) 'item_id': itemId,
       if (itemUnitId != null) 'item_unit_id': itemUnitId,
       if (unitFactor != null) 'unit_factor': unitFactor,
-      if (wholeSaleprice != null) 'whole_saleprice': wholeSaleprice,
+      if (wholeordersprice != null) 'whole_ordersprice': wholeordersprice,
       if (retailPrice != null) 'retail_price': retailPrice,
       if (spacialPrice != null) 'spacial_price': spacialPrice,
       if (intialCost != null) 'intial_cost': intialCost,
@@ -4922,7 +4922,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
       if (unitBarcode != null) 'unit_barcode': unitBarcode,
       if (stopBarcode != null) 'stop_barcode': stopBarcode,
       if (unitBuy != null) 'unit_buy': unitBuy,
-      if (unitSale != null) 'unit_sale': unitSale,
+      if (unitorders != null) 'unit_orders': unitorders,
       if (unitStop != null) 'unit_stop': unitStop,
       if (createdAt != null) 'created_at': createdAt,
       if (createdBy != null) 'created_by': createdBy,
@@ -4938,7 +4938,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     Value<int>? itemId,
     Value<int>? itemUnitId,
     Value<int?>? unitFactor,
-    Value<int>? wholeSaleprice,
+    Value<int>? wholeordersprice,
     Value<int>? retailPrice,
     Value<int?>? spacialPrice,
     Value<int>? intialCost,
@@ -4946,7 +4946,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     Value<String>? unitBarcode,
     Value<bool?>? stopBarcode,
     Value<bool?>? unitBuy,
-    Value<bool?>? unitSale,
+    Value<bool?>? unitorders,
     Value<bool?>? unitStop,
     Value<String>? createdAt,
     Value<int?>? createdBy,
@@ -4960,7 +4960,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
       itemId: itemId ?? this.itemId,
       itemUnitId: itemUnitId ?? this.itemUnitId,
       unitFactor: unitFactor ?? this.unitFactor,
-      wholeSaleprice: wholeSaleprice ?? this.wholeSaleprice,
+      wholeordersprice: wholeordersprice ?? this.wholeordersprice,
       retailPrice: retailPrice ?? this.retailPrice,
       spacialPrice: spacialPrice ?? this.spacialPrice,
       intialCost: intialCost ?? this.intialCost,
@@ -4968,7 +4968,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
       unitBarcode: unitBarcode ?? this.unitBarcode,
       stopBarcode: stopBarcode ?? this.stopBarcode,
       unitBuy: unitBuy ?? this.unitBuy,
-      unitSale: unitSale ?? this.unitSale,
+      unitorders: unitorders ?? this.unitorders,
       unitStop: unitStop ?? this.unitStop,
       createdAt: createdAt ?? this.createdAt,
       createdBy: createdBy ?? this.createdBy,
@@ -4994,8 +4994,8 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     if (unitFactor.present) {
       map['unit_factor'] = Variable<int>(unitFactor.value);
     }
-    if (wholeSaleprice.present) {
-      map['whole_saleprice'] = Variable<int>(wholeSaleprice.value);
+    if (wholeordersprice.present) {
+      map['whole_ordersprice'] = Variable<int>(wholeordersprice.value);
     }
     if (retailPrice.present) {
       map['retail_price'] = Variable<int>(retailPrice.value);
@@ -5018,8 +5018,8 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
     if (unitBuy.present) {
       map['unit_buy'] = Variable<bool>(unitBuy.value);
     }
-    if (unitSale.present) {
-      map['unit_sale'] = Variable<bool>(unitSale.value);
+    if (unitorders.present) {
+      map['unit_orders'] = Variable<bool>(unitorders.value);
     }
     if (unitStop.present) {
       map['unit_stop'] = Variable<bool>(unitStop.value);
@@ -5052,7 +5052,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
           ..write('itemId: $itemId, ')
           ..write('itemUnitId: $itemUnitId, ')
           ..write('unitFactor: $unitFactor, ')
-          ..write('wholeSaleprice: $wholeSaleprice, ')
+          ..write('wholeordersprice: $wholeordersprice, ')
           ..write('retailPrice: $retailPrice, ')
           ..write('spacialPrice: $spacialPrice, ')
           ..write('intialCost: $intialCost, ')
@@ -5060,7 +5060,7 @@ class ItemUnitTableCompanion extends UpdateCompanion<ItemUnitModel> {
           ..write('unitBarcode: $unitBarcode, ')
           ..write('stopBarcode: $stopBarcode, ')
           ..write('unitBuy: $unitBuy, ')
-          ..write('unitSale: $unitSale, ')
+          ..write('unitorders: $unitorders, ')
           ..write('unitStop: $unitStop, ')
           ..write('createdAt: $createdAt, ')
           ..write('createdBy: $createdBy, ')
@@ -11758,7 +11758,7 @@ typedef $$ItemUnitTableTableCreateCompanionBuilder =
       required int itemId,
       required int itemUnitId,
       Value<int?> unitFactor,
-      required int wholeSaleprice,
+      required int wholeordersprice,
       required int retailPrice,
       Value<int?> spacialPrice,
       required int intialCost,
@@ -11766,7 +11766,7 @@ typedef $$ItemUnitTableTableCreateCompanionBuilder =
       required String unitBarcode,
       Value<bool?> stopBarcode,
       Value<bool?> unitBuy,
-      Value<bool?> unitSale,
+      Value<bool?> unitorders,
       Value<bool?> unitStop,
       required String createdAt,
       Value<int?> createdBy,
@@ -11781,7 +11781,7 @@ typedef $$ItemUnitTableTableUpdateCompanionBuilder =
       Value<int> itemId,
       Value<int> itemUnitId,
       Value<int?> unitFactor,
-      Value<int> wholeSaleprice,
+      Value<int> wholeordersprice,
       Value<int> retailPrice,
       Value<int?> spacialPrice,
       Value<int> intialCost,
@@ -11789,7 +11789,7 @@ typedef $$ItemUnitTableTableUpdateCompanionBuilder =
       Value<String> unitBarcode,
       Value<bool?> stopBarcode,
       Value<bool?> unitBuy,
-      Value<bool?> unitSale,
+      Value<bool?> unitorders,
       Value<bool?> unitStop,
       Value<String> createdAt,
       Value<int?> createdBy,
@@ -11828,8 +11828,8 @@ class $$ItemUnitTableTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<int> get wholeSaleprice => $composableBuilder(
-    column: $table.wholeSaleprice,
+  ColumnFilters<int> get wholeordersprice => $composableBuilder(
+    column: $table.wholeordersprice,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11868,8 +11868,8 @@ class $$ItemUnitTableTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
-  ColumnFilters<bool> get unitSale => $composableBuilder(
-    column: $table.unitSale,
+  ColumnFilters<bool> get unitorders => $composableBuilder(
+    column: $table.unitorders,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11938,8 +11938,8 @@ class $$ItemUnitTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<int> get wholeSaleprice => $composableBuilder(
-    column: $table.wholeSaleprice,
+  ColumnOrderings<int> get wholeordersprice => $composableBuilder(
+    column: $table.wholeordersprice,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -11978,8 +11978,8 @@ class $$ItemUnitTableTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
-  ColumnOrderings<bool> get unitSale => $composableBuilder(
-    column: $table.unitSale,
+  ColumnOrderings<bool> get unitorders => $composableBuilder(
+    column: $table.unitorders,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -12044,8 +12044,8 @@ class $$ItemUnitTableTableAnnotationComposer
     builder: (column) => column,
   );
 
-  GeneratedColumn<int> get wholeSaleprice => $composableBuilder(
-    column: $table.wholeSaleprice,
+  GeneratedColumn<int> get wholeordersprice => $composableBuilder(
+    column: $table.wholeordersprice,
     builder: (column) => column,
   );
 
@@ -12082,8 +12082,10 @@ class $$ItemUnitTableTableAnnotationComposer
   GeneratedColumn<bool> get unitBuy =>
       $composableBuilder(column: $table.unitBuy, builder: (column) => column);
 
-  GeneratedColumn<bool> get unitSale =>
-      $composableBuilder(column: $table.unitSale, builder: (column) => column);
+  GeneratedColumn<bool> get unitorders => $composableBuilder(
+    column: $table.unitorders,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<bool> get unitStop =>
       $composableBuilder(column: $table.unitStop, builder: (column) => column);
@@ -12146,7 +12148,7 @@ class $$ItemUnitTableTableTableManager
                 Value<int> itemId = const Value.absent(),
                 Value<int> itemUnitId = const Value.absent(),
                 Value<int?> unitFactor = const Value.absent(),
-                Value<int> wholeSaleprice = const Value.absent(),
+                Value<int> wholeordersprice = const Value.absent(),
                 Value<int> retailPrice = const Value.absent(),
                 Value<int?> spacialPrice = const Value.absent(),
                 Value<int> intialCost = const Value.absent(),
@@ -12154,7 +12156,7 @@ class $$ItemUnitTableTableTableManager
                 Value<String> unitBarcode = const Value.absent(),
                 Value<bool?> stopBarcode = const Value.absent(),
                 Value<bool?> unitBuy = const Value.absent(),
-                Value<bool?> unitSale = const Value.absent(),
+                Value<bool?> unitorders = const Value.absent(),
                 Value<bool?> unitStop = const Value.absent(),
                 Value<String> createdAt = const Value.absent(),
                 Value<int?> createdBy = const Value.absent(),
@@ -12167,7 +12169,7 @@ class $$ItemUnitTableTableTableManager
                 itemId: itemId,
                 itemUnitId: itemUnitId,
                 unitFactor: unitFactor,
-                wholeSaleprice: wholeSaleprice,
+                wholeordersprice: wholeordersprice,
                 retailPrice: retailPrice,
                 spacialPrice: spacialPrice,
                 intialCost: intialCost,
@@ -12175,7 +12177,7 @@ class $$ItemUnitTableTableTableManager
                 unitBarcode: unitBarcode,
                 stopBarcode: stopBarcode,
                 unitBuy: unitBuy,
-                unitSale: unitSale,
+                unitorders: unitorders,
                 unitStop: unitStop,
                 createdAt: createdAt,
                 createdBy: createdBy,
@@ -12190,7 +12192,7 @@ class $$ItemUnitTableTableTableManager
                 required int itemId,
                 required int itemUnitId,
                 Value<int?> unitFactor = const Value.absent(),
-                required int wholeSaleprice,
+                required int wholeordersprice,
                 required int retailPrice,
                 Value<int?> spacialPrice = const Value.absent(),
                 required int intialCost,
@@ -12198,7 +12200,7 @@ class $$ItemUnitTableTableTableManager
                 required String unitBarcode,
                 Value<bool?> stopBarcode = const Value.absent(),
                 Value<bool?> unitBuy = const Value.absent(),
-                Value<bool?> unitSale = const Value.absent(),
+                Value<bool?> unitorders = const Value.absent(),
                 Value<bool?> unitStop = const Value.absent(),
                 required String createdAt,
                 Value<int?> createdBy = const Value.absent(),
@@ -12211,7 +12213,7 @@ class $$ItemUnitTableTableTableManager
                 itemId: itemId,
                 itemUnitId: itemUnitId,
                 unitFactor: unitFactor,
-                wholeSaleprice: wholeSaleprice,
+                wholeordersprice: wholeordersprice,
                 retailPrice: retailPrice,
                 spacialPrice: spacialPrice,
                 intialCost: intialCost,
@@ -12219,7 +12221,7 @@ class $$ItemUnitTableTableTableManager
                 unitBarcode: unitBarcode,
                 stopBarcode: stopBarcode,
                 unitBuy: unitBuy,
-                unitSale: unitSale,
+                unitorders: unitorders,
                 unitStop: unitStop,
                 createdAt: createdAt,
                 createdBy: createdBy,

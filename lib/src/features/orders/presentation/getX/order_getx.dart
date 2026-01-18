@@ -1,4 +1,4 @@
-library sale_getx;
+library orders_getx;
 
 export 'order_controller.dart';
 export 'order_service.dart';

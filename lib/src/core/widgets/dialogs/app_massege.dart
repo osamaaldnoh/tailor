@@ -96,7 +96,7 @@ class MessageServiceImpl implements MessageService {
     required ToastType toastType,
     Duration duration = const Duration(seconds: 4),
   }) {
-    Get.closeAllSnackbars();
+    // Get.closeAllSnackbars();
 
     final color = toastType.getColor();
     final context = Get.context;
